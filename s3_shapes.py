@@ -1,0 +1,112 @@
+import cv2
+import numpy as np
+from config import CFG
+from schemas import ShapeRecord
+
+
+def _interior_ink_ratio(binary, contour, box):
+    """Share of ink inside the shape, ignoring its outline. Text blobs are dense; empty boxes are not."""
+    x, y, w, h = box
+    mask = np.zeros((h, w), np.uint8)
+    cv2.drawContours(mask, [contour - np.array([x, y])], -1, 255, thickness=-1)
+    inner = cv2.erode(mask, np.ones((15, 15), np.uint8))   # remove the outline band
+    area = np.count_nonzero(inner)
+    if area == 0:
+        return 1.0
+    ink = np.count_nonzero(cv2.bitwise_and(binary[y:y + h, x:x + w], inner))
+    return ink / area
+
+
+def _classify(contour):
+    area = cv2.contourArea(contour)
+    peri = cv2.arcLength(contour, True)
+    if peri == 0:
+        return "unknown", 0.0
+    circularity = 4 * np.pi * area / (peri * peri)   # 1.0 = perfect circle
+    approx = cv2.approxPolyDP(contour, 0.03 * peri, True)
+    v = len(approx)
+    x, y, w, h = cv2.boundingRect(contour)
+
+    if v == 4:
+        # A diamond's vertices sit on the midpoints of its bounding box sides.
+        # A rectangle's vertices sit on the corners.
+        pts = approx.reshape(-1, 2).astype(float)
+        mids = np.array([[x + w / 2, y], [x + w, y + h / 2],
+                         [x + w / 2, y + h], [x, y + h / 2]])
+        d = np.min(np.linalg.norm(pts[:, None, :] - mids[None, :, :], axis=2), axis=1).mean()
+        if d < 0.15 * max(w, h):
+            return "diamond", 0.7
+        return "rectangle", 0.8
+    if circularity > 0.85:
+        return "ellipse", 0.7
+    if 6 <= v <= 10:
+        return "rounded_rect", 0.5
+    return "unknown", 0.3
+
+
+def find_shapes(binary):
+    H, W = binary.shape
+    contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    found = []
+    for c in contours:
+        if cv2.contourArea(c) < CFG.min_shape_area:
+            continue
+        x, y, w, h = cv2.boundingRect(c)
+        if w * h > CFG.max_shape_area_ratio * H * W:
+            continue                                   # page border or whole-image blob
+        if min(w, h) < CFG.min_shape_side_px or max(w, h) / min(w, h) > CFG.max_aspect_ratio:
+            continue                                   # thin strokes and long connectors
+        if _interior_ink_ratio(binary, c, (x, y, w, h)) > 0.25:
+            continue                                   # filled blob: a word or noise
+        stype, conf = _classify(c)
+        found.append((x, y, w, h, stype, conf))
+
+    found.sort(key=lambda r: (r[1] // 40, r[0]))       # reading order: top to bottom, left to right
+    shapes = []
+    for i, (x, y, w, h, stype, conf) in enumerate(found, 1):
+        shapes.append(ShapeRecord(
+            shape_id=f"S{i:03d}", shape_type=stype, bbox=[x, y, w, h],
+            center=[round(x + w / 2, 1), round(y + h / 2, 1)], confidence=round(conf, 2)))
+    return shapes
+
+
+def connector_mask(binary, shapes):
+    """Copy of the binary image with node regions erased, so only connectors remain."""
+    mask = binary.copy()
+    m = CFG.connector_margin_px
+    for s in shapes:
+        x, y, w, h = s.bbox
+        mask[max(0, y - m):y + h + m, max(0, x - m):x + w + m] = 0
+    return mask
+
+
+def find_segments(binary, shapes):
+    mask = connector_mask(binary, shapes)
+    lines = cv2.HoughLinesP(mask, 1, np.pi / 180, threshold=40,
+                            minLineLength=CFG.min_segment_px, maxLineGap=15)
+    segments = []
+    if lines is None:
+        return segments
+    for x1, y1, x2, y2 in lines.reshape(-1, 4):
+        segments.append({"p1": (int(x1), int(y1)), "p2": (int(x2), int(y2))})
+    return segments
+
+
+def _ink_near(binary, p, r=12):
+    x, y = p
+    H, W = binary.shape
+    patch = binary[max(0, y - r):min(H, y + r), max(0, x - r):min(W, x + r)]
+    return int(np.count_nonzero(patch))
+
+
+def add_arrowheads(binary, segments, ratio=1.6):
+    """The end with clearly more ink is treated as the arrowhead. This is a heuristic."""
+    for s in segments:
+        a = _ink_near(binary, s["p1"])
+        b = _ink_near(binary, s["p2"])
+        s["arrow_point"] = None
+        if a > ratio * max(b, 1):
+            s["arrow_point"] = s["p1"]
+        elif b > ratio * max(a, 1):
+            s["arrow_point"] = s["p2"]
+    return segments
