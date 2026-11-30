@@ -8,8 +8,9 @@ class Config:
     max_shape_area_ratio: float = 0.5   # ignore blobs covering half the page (page border)
     min_shape_side_px: int = 25         # ignore thin strokes
     max_aspect_ratio: float = 6.0       # long thin shapes are connectors, not nodes
-    min_segment_px: int = 40            # ignore short line fragments
-    connector_margin_px: int = 6        # erase this much around nodes before line detection
+    min_segment_px: int = 15            # ignore short line fragments
+    connector_margin_px: int = 6
+        # erase this much around nodes before line detection
 
     # Stage 4: OCR
     ocr_lang: str = "eng+deu"

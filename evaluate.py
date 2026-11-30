@@ -36,8 +36,8 @@ def cer(ref, hyp):
 def evaluate(pred, gt, iou_thr=0.5):
     report = {}
 
-    # 1. Shape detection: greedy matching by IoU
-    used, matches = set(), []
+    # 1. Shape detection: greedy IoU matching. Remember which predicted shape matches which true shape.
+    used, matches, pred_to_gt = set(), [], {}
     for s in pred["shapes"]:
         best, best_i = 0.0, None
         for i, g in enumerate(gt["shapes"]):
@@ -49,6 +49,7 @@ def evaluate(pred, gt, iou_thr=0.5):
         if best_i is not None and best >= iou_thr:
             used.add(best_i)
             matches.append((s, gt["shapes"][best_i]))
+            pred_to_gt[s["shape_id"]] = best_i
     tp = len(matches)
     fp = len(pred["shapes"]) - tp
     fn = len(gt["shapes"]) - tp
@@ -57,27 +58,41 @@ def evaluate(pred, gt, iou_thr=0.5):
     type_ok = sum(1 for s, g in matches if s["shape_type"] == g["shape_type"])
     report["shape_type_accuracy_on_matches"] = round(type_ok / len(matches), 3) if matches else None
 
-    # 2. OCR: CER on matched node labels (raw OCR text vs ground truth)
+    # 2. OCR: character error rate on matched node labels
     text_by_id = {t["shape_id"]: t for t in pred["texts"] if t["kind"] == "node_label"}
     cers = [cer(g["label"], text_by_id[s["shape_id"]]["raw_text"])
             for s, g in matches if s["shape_id"] in text_by_id and g.get("label")]
     report["ocr_cer_mean"] = round(sum(cers) / len(cers), 3) if cers else None
 
-    # 3. Edge relations on normalised labels
+    # 3. Edges by node identity: uses only the shapes, not the OCR text
+    label_to_idx = {g["label"]: i for i, g in enumerate(gt["shapes"]) if g.get("label")}
+    gt_edges = {(label_to_idx[a], label_to_idx[b]) for a, b in gt["edges"]}
+    pred_edges = set()
+    for e in pred["edges"]:
+        src = pred_to_gt.get(e["source"])
+        tgt = pred_to_gt.get(e["target"])
+        pred_edges.add((src, tgt))          # an unmatched end gives None, which counts as a false positive
+    tp = len(pred_edges & gt_edges)
+    fp = len(pred_edges - gt_edges)
+    fn = len(gt_edges - pred_edges)
+    p, r, f = prf(tp, fp, fn)
+    report["edges_by_node_identity"] = {"precision": p, "recall": r, "f1": f}
+
+    # 4. Edges by OCR label: shows how much OCR errors lower the score
     id_to_label = {sid: t["normalised_text"] for sid, t in text_by_id.items()}
-    pred_pairs = set()
+    label_pred = set()
     for e in pred["edges"]:
         a, b = id_to_label.get(e["source"]), id_to_label.get(e["target"])
         if a and b:
-            pred_pairs.add((a, b))
-    gt_pairs = {tuple(e) for e in gt["edges"]}
-    tp = len(pred_pairs & gt_pairs)
-    fp = len(pred_pairs - gt_pairs)
-    fn = len(gt_pairs - pred_pairs)
+            label_pred.add((a, b))
+    gt_label_pairs = {tuple(e) for e in gt["edges"]}
+    tp = len(label_pred & gt_label_pairs)
+    fp = len(label_pred - gt_label_pairs)
+    fn = len(gt_label_pairs - label_pred)
     p, r, f = prf(tp, fp, fn)
-    report["edge_relations"] = {"precision": p, "recall": r, "f1": f}
+    report["edges_by_ocr_label"] = {"precision": p, "recall": r, "f1": f}
 
-    # 4. Diagram type
+    # 5. Diagram type
     report["diagram_type"] = {"predicted": pred["diagram_type"], "expected": gt.get("diagram_type"),
                               "correct": pred["diagram_type"] == gt.get("diagram_type")}
     return report

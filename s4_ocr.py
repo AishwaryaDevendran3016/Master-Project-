@@ -1,8 +1,22 @@
 import cv2
+import numpy as np
 import pytesseract
 from config import CFG
 from schemas import TextRecord
 from s3_shapes import connector_mask
+
+
+def _mask_outside_diamond(gray, bbox):
+    """Paint everything outside a diamond's outline white, so only the text inside is read."""
+    x, y, w, h = bbox
+    H, W = gray.shape
+    poly = np.array([[x + w / 2, y], [x + w, y + h / 2],
+                     [x + w / 2, y + h], [x, y + h / 2]], np.int32)
+    mask = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(mask, [poly], 255)
+    out = gray.copy()
+    out[mask == 0] = 255
+    return out
 
 
 def ocr_crop(gray, box, lang):
@@ -34,7 +48,8 @@ def ocr_node_labels(gray, shapes):
     for s in shapes:
         x, y, w, h = s.bbox
         pad = max(6, int(0.1 * min(w, h)))      # stay inside the outline
-        text, conf = ocr_crop(gray, (x + pad, y + pad, w - 2 * pad, h - 2 * pad), CFG.ocr_lang)
+        source = _mask_outside_diamond(gray, s.bbox) if s.shape_type == "diamond" else gray
+        text, conf = ocr_crop(source, (x + pad, y + pad, w - 2 * pad, h - 2 * pad), CFG.ocr_lang)
         records.append(TextRecord(s.shape_id, "node_label", text, text, round(conf, 3)))
     return records
 
@@ -65,3 +80,4 @@ def ocr_free_text(gray, boxes):
         if text:
             out.append((TextRecord(f"T{i:03d}", "free_text", text, text, round(conf, 3)), box))
     return out
+ 

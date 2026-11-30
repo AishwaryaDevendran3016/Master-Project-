@@ -46,9 +46,15 @@ def _classify(contour):
 
 def find_shapes(binary):
     H, W = binary.shape
-    contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    # RETR_CCOMP returns outer edges and holes. A node's inside is a hole,
+    # so we use holes whose parent is a top-level outline.
+    contours, hierarchy = cv2.findContours(binary, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    hierarchy = hierarchy[0]
     found = []
-    for c in contours:
+    for idx, c in enumerate(contours):
+        parent = hierarchy[idx][3]
+        if parent == -1 or hierarchy[parent][3] != -1:
+            continue                                   # keep only holes directly inside an outline
         if cv2.contourArea(c) < CFG.min_shape_area:
             continue
         x, y, w, h = cv2.boundingRect(c)
@@ -63,9 +69,9 @@ def find_shapes(binary):
 
     found.sort(key=lambda r: (r[1] // 40, r[0]))       # reading order: top to bottom, left to right
     shapes = []
-    for i, (x, y, w, h, stype, conf) in enumerate(found, 1):
+    for n, (x, y, w, h, stype, conf) in enumerate(found, 1):
         shapes.append(ShapeRecord(
-            shape_id=f"S{i:03d}", shape_type=stype, bbox=[x, y, w, h],
+            shape_id=f"S{n:03d}", shape_type=stype, bbox=[x, y, w, h],
             center=[round(x + w / 2, 1), round(y + h / 2, 1)], confidence=round(conf, 2)))
     return shapes
 
@@ -78,7 +84,16 @@ def connector_mask(binary, shapes):
         x, y, w, h = s.bbox
         mask[max(0, y - m):y + h + m, max(0, x - m):x + w + m] = 0
     return mask
-
+    
+def _touches_own_node(p1, p2, shapes, tol=10):
+    """True if both ends of a segment lie on the same node. That is a piece of the node's outline, not a connector."""
+    for s in shapes:
+        x, y, w, h = s.bbox
+        def near(p):
+            return (x - tol <= p[0] <= x + w + tol) and (y - tol <= p[1] <= y + h + tol)
+        if near(p1) and near(p2):
+            return True
+    return False
 
 def find_segments(binary, shapes):
     mask = connector_mask(binary, shapes)
@@ -88,8 +103,16 @@ def find_segments(binary, shapes):
     if lines is None:
         return segments
     for x1, y1, x2, y2 in lines.reshape(-1, 4):
-        segments.append({"p1": (int(x1), int(y1)), "p2": (int(x2), int(y2))})
+        p1, p2 = (int(x1), int(y1)), (int(x2), int(y2))
+        if _touches_own_node(p1, p2, shapes):
+            continue
+        segments.append({"p1": p1, "p2": p2})
     return segments
+
+
+
+
+
 
 
 def _ink_near(binary, p, r=12):
@@ -110,3 +133,4 @@ def add_arrowheads(binary, segments, ratio=1.6):
         elif b > ratio * max(a, 1):
             s["arrow_point"] = s["p2"]
     return segments
+

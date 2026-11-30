@@ -16,14 +16,18 @@ def normalise_lighting(gray):
 
 def binarise(norm):
     # THRESH_BINARY_INV: dark ink becomes white (255) on a black background.
-    return cv2.adaptiveThreshold(norm, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                                 cv2.THRESH_BINARY_INV, 31, 15)
+    binary = cv2.adaptiveThreshold(norm, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                                   cv2.THRESH_BINARY_INV, 31, 15)
+    # Closing bridges small gaps where the pen line broke, so outlines become closed contours.
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    return cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
 
 
 def rotate(img, angle, border):
     h, w = img.shape[:2]
     M = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
     return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderValue=border)
+
 
 
 def _alignment_score(binary):

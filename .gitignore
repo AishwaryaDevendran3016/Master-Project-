@@ -2,3 +2,8 @@
 out/
 __pycache__/
 *.pyc
+samples/
+uploads/
+out/
+eval_report.json
+debug.py
