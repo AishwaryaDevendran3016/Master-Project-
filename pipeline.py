@@ -45,7 +45,9 @@ def run(image_path, out_dir="out"):
 
     # Stage 3: shapes and connectors
     shapes = find_shapes(binary)
-    segments = add_arrowheads(binary, find_segments(binary, shapes))
+        # Only look for connectors when nodes were found; otherwise every line becomes a false edge.
+    segments = add_arrowheads(binary, find_segments(binary, shapes)) if shapes else []
+
 
     # Stage 4: OCR
     node_texts = ocr_node_labels(gray, shapes)
