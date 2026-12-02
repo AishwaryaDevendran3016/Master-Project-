@@ -7,3 +7,4 @@ uploads/
 out/
 eval_report.json
 debug.py
+dataset/

@@ -2,3 +2,4 @@ opencv-python>=4.8
 numpy
 pytesseract
 networkx
+streamlit

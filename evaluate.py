@@ -33,8 +33,15 @@ def cer(ref, hyp):
     return round(edit_distance(ref, hyp) / max(len(ref), 1), 3)
 
 
+def pair_key(a, b, undirected):
+    """ER lines have no direction, so (a, b) and (b, a) are the same connection.
+    Flowchart arrows keep their direction."""
+    return frozenset((a, b)) if undirected else (a, b)
+
+
 def evaluate(pred, gt, iou_thr=0.5):
     report = {}
+    undirected = gt.get("diagram_type") == "er_diagram"
 
     # 1. Shape detection: greedy IoU matching. Remember which predicted shape matches which true shape.
     used, matches, pred_to_gt = set(), [], {}
@@ -66,12 +73,12 @@ def evaluate(pred, gt, iou_thr=0.5):
 
     # 3. Edges by node identity: uses only the shapes, not the OCR text
     label_to_idx = {g["label"]: i for i, g in enumerate(gt["shapes"]) if g.get("label")}
-    gt_edges = {(label_to_idx[a], label_to_idx[b]) for a, b in gt["edges"]}
+    gt_edges = {pair_key(label_to_idx[a], label_to_idx[b], undirected) for a, b in gt["edges"]}
     pred_edges = set()
     for e in pred["edges"]:
         src = pred_to_gt.get(e["source"])
         tgt = pred_to_gt.get(e["target"])
-        pred_edges.add((src, tgt))          # an unmatched end gives None, which counts as a false positive
+        pred_edges.add(pair_key(src, tgt, undirected))   # None marks an unmatched end: a false positive
     tp = len(pred_edges & gt_edges)
     fp = len(pred_edges - gt_edges)
     fn = len(gt_edges - pred_edges)
@@ -84,8 +91,8 @@ def evaluate(pred, gt, iou_thr=0.5):
     for e in pred["edges"]:
         a, b = id_to_label.get(e["source"]), id_to_label.get(e["target"])
         if a and b:
-            label_pred.add((a, b))
-    gt_label_pairs = {tuple(e) for e in gt["edges"]}
+            label_pred.add(pair_key(a, b, undirected))
+    gt_label_pairs = {pair_key(a, b, undirected) for a, b in gt["edges"]}
     tp = len(label_pred & gt_label_pairs)
     fp = len(label_pred - gt_label_pairs)
     fn = len(gt_label_pairs - label_pred)

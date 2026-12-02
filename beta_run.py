@@ -5,14 +5,14 @@ import cv2
 
 from pipeline import run
 
-MAX_MB = 10                 # file size limit
-MIN_SHORT_SIDE = 1000       # pixels, shorter side of the image
-MIN_SHARPNESS = 100         # variance of the Laplacian; below this the image is blurry
+MAX_MB = 25                 # phone photos can be large
+MIN_SHORT_SIDE_HARD = 200   # below this the drawing cannot be recovered at all
 ALLOWED = {".png", ".jpg", ".jpeg"}
 
 
 def check_input(path):
-    """Return a list of problems. An empty list means the image is accepted."""
+    """Return blocking problems only. An empty list means the file can be processed.
+    Blur and low resolution are not blocking; the pipeline reports them as warnings."""
     if not os.path.isfile(path):
         return ["file not found"]
 
@@ -30,36 +30,28 @@ def check_input(path):
         return problems + ["file could not be read as an image"]
 
     h, w = img.shape[:2]
-    if min(h, w) < MIN_SHORT_SIDE:
-        problems.append(f"resolution is {w}x{h} px; the shorter side must be at least {MIN_SHORT_SIDE} px")
+    if min(h, w) < MIN_SHORT_SIDE_HARD:
+        problems.append(f"image is {w}x{h} px; too small to recover the drawing "
+                        f"(shorter side must be at least {MIN_SHORT_SIDE_HARD} px)")
 
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    sharpness = cv2.Laplacian(gray, cv2.CV_64F).var()
-    if sharpness < MIN_SHARPNESS:
-        problems.append(f"image looks blurry (sharpness {sharpness:.0f}); hold the camera steady or rescan")
+    if gray.std() < 10:
+        problems.append("image is almost uniform; no drawing found")
 
     return problems
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    force = "--force" in sys.argv        # testing only: skips the input checks
-    if not args:
-        sys.exit("usage: python beta_run.py <image> [--force]")
-    path = args[0]
+    if len(sys.argv) < 2:
+        sys.exit("usage: python beta_run.py <image>")
+    path = sys.argv[1]
 
     problems = check_input(path)
-    if problems and not force:
-        print("REJECTED: this image cannot be processed yet.")
-        for p in problems:
-            print(f"  - {p}")
-        print("Scan or photograph the diagram again following the input guide, then rerun.")
-        sys.exit(1)
     if problems:
-        print("Forced run, input checks skipped:")
+        print("REJECTED: this file cannot be processed.")
         for p in problems:
             print(f"  - {p}")
-        print()
+        sys.exit(1)
 
     result = run(path, "out")
     nodes, edges = len(result["shapes"]), len(result["edges"])

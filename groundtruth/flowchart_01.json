@@ -1,0 +1,60 @@
+{
+  "image": "flowchart_01.png",
+  "diagram_type": "flowchart",
+  "shapes": [
+    {
+      "bbox": [
+        230,
+        40,
+        240,
+        90
+      ],
+      "shape_type": "rectangle",
+      "label": "Customer"
+    },
+    {
+      "bbox": [
+        230,
+        190,
+        240,
+        90
+      ],
+      "shape_type": "rectangle",
+      "label": "Product"
+    },
+    {
+      "bbox": [
+        220,
+        330,
+        260,
+        130
+      ],
+      "shape_type": "diamond",
+      "label": "Cart"
+    },
+    {
+      "bbox": [
+        230,
+        540,
+        240,
+        90
+      ],
+      "shape_type": "rectangle",
+      "label": "Order"
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "Product"
+    ],
+    [
+      "Product",
+      "Cart"
+    ],
+    [
+      "Cart",
+      "Order"
+    ]
+  ]
+}
