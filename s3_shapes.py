@@ -20,16 +20,29 @@ def _interior_ink_ratio(binary, contour, box):
 def _classify(contour):
     area = cv2.contourArea(contour)
     peri = cv2.arcLength(contour, True)
-    if peri == 0:
+    if peri == 0 or area == 0:
         return "unknown", 0.0
-    circularity = 4 * np.pi * area / (peri * peri)   # 1.0 = perfect circle
+    x, y, w, h = cv2.boundingRect(contour)
+    bbox_fill = area / (w * h)                     # oval about 0.78, rectangle about 1.0, diamond about 0.5
+    aspect = max(w, h) / min(w, h)
     approx = cv2.approxPolyDP(contour, 0.03 * peri, True)
     v = len(approx)
-    x, y, w, h = cv2.boundingRect(contour)
+
+    ell_ratio = None
+    if len(contour) >= 5:
+        (_, _), (MA, ma), _ = cv2.fitEllipse(contour)
+        ell_area = np.pi * MA * ma / 4
+        if ell_area > 0:
+            ell_ratio = area / ell_area
+
+    # Oval: matches its fitted ellipse AND fills about 78% of its bounding box
+    if ell_ratio is not None and 0.88 <= ell_ratio <= 1.12 and 0.72 <= bbox_fill <= 0.85:
+        return "ellipse", 0.8
 
     if v == 4:
-        # A diamond's vertices sit on the midpoints of its bounding box sides.
-        # A rectangle's vertices sit on the corners.
+        # Diamonds are roughly square; a wide four-sided shape is a box, not a decision
+        if aspect > 2.5:
+            return "rectangle", 0.7
         pts = approx.reshape(-1, 2).astype(float)
         mids = np.array([[x + w / 2, y], [x + w, y + h / 2],
                          [x + w / 2, y + h], [x, y + h / 2]])
@@ -37,8 +50,7 @@ def _classify(contour):
         if d < 0.15 * max(w, h):
             return "diamond", 0.7
         return "rectangle", 0.8
-    if circularity > 0.85:
-        return "ellipse", 0.7
+
     if 6 <= v <= 10:
         return "rounded_rect", 0.5
     return "unknown", 0.3
@@ -84,18 +96,33 @@ def connector_mask(binary, shapes):
         x, y, w, h = s.bbox
         mask[max(0, y - m):y + h + m, max(0, x - m):x + w + m] = 0
     return mask
-    
+
+
 def _touches_own_node(p1, p2, shapes, tol=10):
     """True if both ends of a segment lie on the same node. That is a piece of the node's outline, not a connector."""
     for s in shapes:
         x, y, w, h = s.bbox
+
         def near(p):
             return (x - tol <= p[0] <= x + w + tol) and (y - tol <= p[1] <= y + h + tol)
+
         if near(p1) and near(p2):
             return True
     return False
 
+
+def _near_node(p, shapes, tol):
+    """True if point p lies inside a node's box, or within tol pixels of it."""
+    for s in shapes:
+        x, y, w, h = s.bbox
+        if x - tol <= p[0] <= x + w + tol and y - tol <= p[1] <= y + h + tol:
+            return True
+    return False
+
+
 def find_segments(binary, shapes):
+    H, W = binary.shape
+    tol = 0.03 * min(H, W)                      # how close a line end must be to a node box
     mask = connector_mask(binary, shapes)
     lines = cv2.HoughLinesP(mask, 1, np.pi / 180, threshold=40,
                             minLineLength=CFG.min_segment_px, maxLineGap=15)
@@ -106,13 +133,11 @@ def find_segments(binary, shapes):
         p1, p2 = (int(x1), int(y1)), (int(x2), int(y2))
         if _touches_own_node(p1, p2, shapes):
             continue
+        # A real connector joins two nodes, so both ends must be near a node box.
+        if not (_near_node(p1, shapes, tol) and _near_node(p2, shapes, tol)):
+            continue
         segments.append({"p1": p1, "p2": p2})
     return segments
-
-
-
-
-
 
 
 def _ink_near(binary, p, r=12):
@@ -133,4 +158,3 @@ def add_arrowheads(binary, segments, ratio=1.6):
         elif b > ratio * max(a, 1):
             s["arrow_point"] = s["p2"]
     return segments
-

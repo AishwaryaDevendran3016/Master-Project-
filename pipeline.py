@@ -35,7 +35,7 @@ def run(image_path, out_dir="out"):
     base = os.path.splitext(os.path.basename(image_path))[0]
     issues = []
 
-    # Stage 1: input check
+    # Stage 1: input check (warnings only; blocking checks happen in beta_run.py)
     img, quality_warnings = load_image(image_path)
     issues += [Issue("input_quality", w) for w in quality_warnings]
 
@@ -45,9 +45,8 @@ def run(image_path, out_dir="out"):
 
     # Stage 3: shapes and connectors
     shapes = find_shapes(binary)
-        # Only look for connectors when nodes were found; otherwise every line becomes a false edge.
+    # Only look for connectors when nodes were found; otherwise every line becomes a false edge.
     segments = add_arrowheads(binary, find_segments(binary, shapes)) if shapes else []
-
 
     # Stage 4: OCR
     node_texts = ocr_node_labels(gray, shapes)
@@ -61,6 +60,10 @@ def run(image_path, out_dir="out"):
     G, edges, graph_issues = build_graph(shapes, segments)
     attach_edge_labels(edges, free_texts)
     issues += graph_issues
+
+    # Keep only connectors that join two different nodes. The rest are reported
+    # (build_graph already added unlinked_connector warnings) but not drawn as edges.
+    edges = [e for e in edges if e.source is not None and e.target is not None and e.source != e.target]
 
     # Stages 7 and 8: diagram type and validation
     diagram_type, dtype_conf, evidence = identify_diagram(shapes, texts, edges)
