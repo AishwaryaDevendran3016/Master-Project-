@@ -21,6 +21,15 @@ class Config:
     # Stage 6: graph
     max_endpoint_gap_px: int = 40       # how far a connector end may be from a node
     label_max_dist_px: int = 80         # how far an edge label may be from its edge
+    arrow_window_px: int = 20           # how far behind each connector end to look for an arrowhead
+    arrow_lookahead_px: int = 15        # also look this far past the detected line end
+    arrow_max_wing_px: int = 14         # wings farther than this from the shaft are ignored
+    arrow_min_head_px: int = 5          # wings must reach at least this far from the shaft
+    arrow_ratio: float = 1.5            # if both ends look wide, one must be this much wider
+    dangling_erase_px: int = 14         # erase shapes plus this margin (their outline) before looking for loose lines
+    dangling_touch_px: int = 10         # a loose line this close to the erased area touches that shape
+    dangling_min_len_px: int = 60       # shorter leftovers are labels or noise
+    dangling_min_elongation: float = 4.0  # a line is at least this many times longer than wide
 
 
 CFG = Config()
