@@ -1,0 +1,45 @@
+{
+  "_comment": "Online-shop vocabulary v0.1. Canonical label -> abbreviations and synonyms. Extend it with what the team actually writes. Synonyms are a controlled test vocabulary, not a claim that the terms are always interchangeable.",
+  "concepts": {
+    "Customer": {
+      "abbreviations": ["Cust.", "Cust", "Kd.", "Kd"],
+      "synonyms": ["Client", "Buyer", "Kunde", "Käufer"]
+    },
+    "Product": {
+      "abbreviations": ["Prod.", "Prod", "Art.", "Prd."],
+      "synonyms": ["Item", "Article", "Produkt", "Artikel"]
+    },
+    "Cart": {
+      "abbreviations": [],
+      "synonyms": ["Basket", "Shopping cart", "Warenkorb"]
+    },
+    "Order": {
+      "abbreviations": ["Ord.", "Ord", "Best.", "Bestellg."],
+      "synonyms": ["Purchase", "Bestellung", "Auftrag"]
+    },
+    "Payment": {
+      "abbreviations": ["Pay.", "Pmt.", "Zahlg."],
+      "synonyms": ["Zahlung", "Bezahlung"]
+    },
+    "Delivery": {
+      "abbreviations": ["Deliv.", "Lief."],
+      "synonyms": ["Shipping", "Shipment", "Lieferung", "Versand"]
+    },
+    "Invoice": {
+      "abbreviations": ["Inv.", "Rg."],
+      "synonyms": ["Bill", "Rechnung"]
+    },
+    "Address": {
+      "abbreviations": ["Addr.", "Adr."],
+      "synonyms": ["Adresse", "Anschrift"]
+    },
+    "places": {
+      "abbreviations": [],
+      "synonyms": ["gibt auf", "creates", "makes"]
+    },
+    "contains": {
+      "abbreviations": [],
+      "synonyms": ["enthält", "includes", "has"]
+    }
+  }
+}
