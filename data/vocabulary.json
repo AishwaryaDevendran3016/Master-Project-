@@ -1,0 +1,66 @@
+{
+  "_about": "Controlled vocabulary for label normalisation (stage 5). Owner: Nell. Each canonical term lists the abbreviations and synonyms that map to it, in English and German. Add what the team actually writes; matching ignores case and trailing dots. Single letters are deliberately left out (N, M, 1 are ER cardinalities). Synonyms are a controlled test vocabulary for the online-shop use case, not a claim that the words always mean the same thing.",
+  "version": "1.0",
+  "concepts": {
+    "Customer": {
+      "abbreviations": ["Cust.", "Cust", "Cstmr", "Kd.", "Kd", "Kdn."],
+      "synonyms": ["Client", "Buyer", "Shopper", "Kunde", "Kunden", "Käufer", "Kaeufer"]
+    },
+    "Product": {
+      "abbreviations": ["Prod.", "Prod", "Prd.", "Art.", "Prdkt."],
+      "synonyms": ["Item", "Article", "Produkt", "Artikel", "Ware"]
+    },
+    "Cart": {
+      "abbreviations": ["Crt."],
+      "synonyms": ["Basket", "Shopping cart", "Shopping basket", "Warenkorb", "Einkaufswagen"]
+    },
+    "Order": {
+      "abbreviations": ["Ord.", "Ord", "Ordr.", "Best.", "Bestellg.", "Bestellg"],
+      "synonyms": ["Purchase", "Bestellung", "Auftrag"]
+    },
+    "Payment": {
+      "abbreviations": ["Pay.", "Pmt.", "Pymt.", "Zahlg.", "Zahlg"],
+      "synonyms": ["Pay", "Zahlung", "Bezahlung"]
+    },
+    "Delivery": {
+      "abbreviations": ["Deliv.", "Dlvry.", "Lief.", "Liefg."],
+      "synonyms": ["Deliver", "Shipping", "Shipment", "Lieferung", "Versand"]
+    },
+    "Invoice": {
+      "abbreviations": ["Inv.", "Rg.", "Rechn."],
+      "synonyms": ["Bill", "Rechnung"]
+    },
+    "Address": {
+      "abbreviations": ["Addr.", "Adr."],
+      "synonyms": ["Adresse", "Anschrift"]
+    },
+    "Start": {
+      "abbreviations": [],
+      "synonyms": ["Begin", "Beginn", "Anfang"]
+    },
+    "End": {
+      "abbreviations": [],
+      "synonyms": ["Stop", "Finish", "Ende"]
+    },
+    "Yes": {
+      "abbreviations": [],
+      "synonyms": ["Ja"]
+    },
+    "No": {
+      "abbreviations": [],
+      "synonyms": ["Nein"]
+    },
+    "places": {
+      "abbreviations": [],
+      "synonyms": ["gibt auf", "creates"]
+    },
+    "contains": {
+      "abbreviations": [],
+      "synonyms": ["enthält", "enthaelt", "includes"]
+    },
+    "pays": {
+      "abbreviations": [],
+      "synonyms": ["bezahlt"]
+    }
+  }
+}
