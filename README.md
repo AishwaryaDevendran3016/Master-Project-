@@ -51,7 +51,7 @@ Tune only on `dataset/tuning`. Run `dataset/test` once, at the end, for the repo
 - IDs: shapes `S001…`, free texts `T001…`, edges `E001…`, stable within one image.
 - Text records keep `raw_text` exactly as read; `normalised_text` and `normalisation_note` explain any change. Unreadable or uncertain values are reported, never invented.
 - Schema version: `schemas.SCHEMA_VERSION` (currently 0.1.0). Any field change is agreed by the team first.
-- - Text records also carry a `bbox` (`[x, y, w, h]`, same convention as shapes): the position of the text itself.
+- Text records also carry a `bbox` (`[x, y, w, h]`, same convention as shapes): the position of the text itself.
 - OCR languages: English, German, French, Spanish (`config.py`, `ocr_lang`). The vocabulary in `data/vocabulary.json` covers the same four languages and can be extended without touching the code.
  
 ## Current results (`dataset/tuning`, 30 generated images, 16 Dec 2026)
