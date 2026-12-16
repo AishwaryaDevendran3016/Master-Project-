@@ -13,7 +13,7 @@ class Config:
         # erase this much around nodes before line detection
 
     # Stage 4: OCR
-    ocr_lang: str = "eng+deu"
+    ocr_lang: str = "eng+deu+fra+spa"
 
     # Stage 5: normalisation
     fuzzy_cutoff: float = 0.85          # how similar a label must be to a vocabulary word

@@ -13,11 +13,14 @@ What changed, and why:
      longest known phrases inside it ("shopping cart", "gibt auf"), then single words.
   3. Fuzzy matching only for words of 4+ letters: short words ("No", "Pay") are too easy
      to confuse with each other.
+  4. Accents are ignored when matching (é = e, ä = a): the multi-language OCR often drops
+     or swaps them. The vocabulary covers English, German, French and Spanish.
 """
 import difflib
 import json
 import os
 import re
+import unicodedata
 
 from config import CFG
 
@@ -26,9 +29,15 @@ MIN_FUZZY_LEN = 4      # words shorter than this are matched exactly or not at a
 MAX_PHRASE = 3         # longest multi-word variant in the vocabulary ("shopping cart")
 
 
+def _strip_accents(text):
+    """é -> e, ä -> a, ñ -> n. Tesseract often loses or swaps accents when it reads several
+    languages at once ("Käufer" read as "Kaufer", "Dirección" as "Direcciön"), so matching ignores them."""
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
+
+
 def _key(text):
-    """Lower case, keep letters (also ä ö ü ß), digits, spaces and dots; drop trailing dots."""
-    text = re.sub(r"[^\w\s.]", "", text.lower())
+    """Lower case, no accents, keep letters, digits, spaces and dots; drop trailing dots."""
+    text = re.sub(r"[^\w\s.]", "", _strip_accents(text.lower()))
     text = re.sub(r"\s+", " ", text).strip()
     return text.rstrip(".").strip()
 

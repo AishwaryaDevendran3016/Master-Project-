@@ -21,6 +21,7 @@ class TextRecord:
     normalised_text: str   # canonical vocabulary form, or the raw text if no match
     confidence: float      # OCR confidence 0..1
     normalisation_note: str = ""
+    bbox: Optional[List[int]] = None   # [x, y, w, h] of the text itself, same convention as shapes
 
 
 @dataclass

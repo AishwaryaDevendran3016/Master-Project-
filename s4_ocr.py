@@ -112,8 +112,23 @@ def _split_lines(clean, box, min_gap=3):
                 start, blank = None, 0
     if start is not None:
         lines.append((start, len(rows)))
-    tall = [(a, b) for a, b in lines if b - a >= 6]           # drop crumbs thinner than a letter
-    return [(x0, y0 + a, x1, y0 + b) for a, b in tall] or [box]
+    if not lines:
+        return [box]
+    # Accents and umlaut dots (é, í, ä, ü) sit a few pixels above their letter and look like
+    # a very thin line of their own. Glue every thin line to the line below it instead of dropping it.
+    tallest = max(b - a for a, b in lines)
+    merged = []
+    pending = None
+    for a, b in lines:
+        if pending is not None:
+            a, pending = pending, None
+        if b - a < 0.45 * tallest:
+            pending = a                                       # thin: wait for the next line
+            continue
+        merged.append((a, b))
+    if pending is not None and merged:
+        merged[-1] = (merged[-1][0], len(rows))               # thin mark below the last line
+    return [(x0, y0 + a, x1, y0 + b) for a, b in merged] or [box]
 
 
 def _read(clean, box, lang):
@@ -168,14 +183,16 @@ def ocr_node_labels(gray, shapes):
     for s in shapes:
         x, y, w, h = [int(v) for v in s.bbox]
         crop = gray[max(0, y):min(H, y + h), max(0, x):min(W, x + w)]
-        text, conf = "", 0.0
+        text, conf, where = "", 0.0, None
         if crop.size:
             shrink = max(3, int(0.06 * min(w, h)))   # stay clear of the outline
             mask = _shape_mask(s.shape_type, crop.shape[1], crop.shape[0], shrink)
             clean, tbox = _clean_text_image(crop, mask)
             if clean is not None:
                 text, conf = _read(clean, tbox, CFG.ocr_lang)
-        records.append(TextRecord(s.shape_id, "node_label", text, text, round(conf, 3)))
+                x0, y0, x1, y1 = (int(v) for v in tbox)  # text box inside the crop
+                where = [max(0, x) + x0, max(0, y) + y0, x1 - x0, y1 - y0]
+        records.append(TextRecord(s.shape_id, "node_label", text, text, round(conf, 3), bbox=where))
     return records
 
 
@@ -226,5 +243,6 @@ def ocr_free_text(gray, boxes):
             continue                                 # not a real word: arrow piece or noise
         if conf < 0.40:
             continue                                 # Tesseract itself is unsure: likely noise
-        out.append((TextRecord(f"T{i:03d}", "free_text", text, text, round(conf, 3)), box))
+        out.append((TextRecord(f"T{i:03d}", "free_text", text, text, round(conf, 3),
+                               bbox=[int(x), int(y), int(w), int(h)]), box))
     return out
