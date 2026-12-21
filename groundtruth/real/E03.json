@@ -1,0 +1,56 @@
+{
+  "image": "E03.jpg",
+  "diagram_type": "er_diagram",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Client",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Payment",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "pays",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "amount",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "method",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Client",
+      "pays"
+    ],
+    [
+      "pays",
+      "Payment"
+    ],
+    [
+      "amount",
+      "Payment"
+    ],
+    [
+      "method",
+      "Payment"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Небрежно, как на лекции",
+  "note": "bbox is filled in after the photo is taken"
+}

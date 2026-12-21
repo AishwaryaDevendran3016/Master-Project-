@@ -1,0 +1,56 @@
+{
+  "image": "F04.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Buyer places order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Check payment",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Send delivery",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Buyer places order"
+    ],
+    [
+      "Buyer places order",
+      "Check payment"
+    ],
+    [
+      "Check payment",
+      "Send delivery"
+    ],
+    [
+      "Send delivery",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Рисуй быстро и небрежно, как на лекции",
+  "note": "bbox is filled in after the photo is taken"
+}

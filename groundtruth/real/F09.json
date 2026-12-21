@@ -1,0 +1,68 @@
+{
+  "image": "F09.jpg",
+  "diagram_type": "flowchart",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Login",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Client registered?",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "Checkout",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Sign up",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Login"
+    ],
+    [
+      "Login",
+      "Client registered?"
+    ],
+    [
+      "Client registered?",
+      "Checkout"
+    ],
+    [
+      "Checkout",
+      "End"
+    ],
+    [
+      "Client registered?",
+      "Sign up"
+    ]
+  ],
+  "edge_labels": {
+    "Client registered?->Checkout": "Yes",
+    "Client registered?->Sign up": "No"
+  },
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Под углом (примерно 15°)",
+  "note": "bbox is filled in after the photo is taken"
+}

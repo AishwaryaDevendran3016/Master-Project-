@@ -162,6 +162,33 @@ measure added features, not a tuned threshold. Rows that existed before (`decisi
 - Both come from duplicated line pieces. A fix would merge pieces that lie on the same connector
   before linking (planned next step, to be measured on the tuning set only).
 
+## First test on real hand-drawn photos (21 Dec 2026)
+
+11 photos drawn by Miriam from the templates in `groundtruth/real/` (`make_sheet.py` draws the
+templates and writes the ground truth; bounding boxes are still `null` and must be annotated).
+Photos: `data/real_photos/` (own drawings, free to use in this project).
+
+Result: **no diagram was recognised correctly.** The cause is upstream of stages 6–9:
+
+- **Stage 2 (preprocessing) works:** lines are clean after binarisation.
+- **Stage 3 (shapes) finds almost no shapes.** It looks for *closed* outlines (holes). Hand-drawn
+  boxes almost always have small gaps at the corners, so e.g. in `E01.jpg` the entities Customer and
+  Order are not found at all. Instead, holes inside letters (o, a, d) and the printed notebook icon
+  are reported as shapes.
+- A simple morphological closing (kernels 9–27 px) does not fix it: it closes letters too and
+  creates more false shapes.
+- Without shapes, stages 6–8 have nothing to connect, so the type is wrong and almost every shape is
+  reported as `isolated_node`.
+
+Other observations: some boxes were drawn as parallelograms or with a wavy edge (in ISO 5807 these
+are input/output and document symbols); dotted notebook paper, ring binding, a printed corner icon,
+shadows, and `E02.jpg` is rotated by 90°. These belong in a "hard" subset; a "clean" subset on plain
+paper with closed rectangles is still needed.
+
+Next steps: shape detection that tolerates gaps (stage 3); evaluating stages 6–8 on real photos with
+annotated shapes as input, so the graph, type and validation modules are measured independently of
+stage 3.
+
 ## Limitations
 - **Synthetic data only.** Straight lines, printed font, one diagram per image. Real handwriting
   (curved lines, filled arrowheads, crossing lines) has not been measured yet; a small set of real

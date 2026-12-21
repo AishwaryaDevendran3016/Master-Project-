@@ -1,0 +1,49 @@
+{
+  "image": "F07.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Payment",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Order"
+    ],
+    [
+      "Order",
+      "Payment"
+    ],
+    [
+      "Payment",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Из Payment вправо идёт стрелка, которая ни к чему не ведёт",
+  "expected_issue": [
+    "dangling_edge"
+  ],
+  "has_dangling_connector": true,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

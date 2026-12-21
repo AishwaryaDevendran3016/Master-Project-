@@ -1,0 +1,56 @@
+{
+  "image": "E04.jpg",
+  "diagram_type": "er_diagram",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Buyer",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Cart",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "owns",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "id",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "total",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Buyer",
+      "owns"
+    ],
+    [
+      "owns",
+      "Cart"
+    ],
+    [
+      "id",
+      "Buyer"
+    ],
+    [
+      "total",
+      "Cart"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "С тенью от руки или телефона",
+  "note": "bbox is filled in after the photo is taken"
+}

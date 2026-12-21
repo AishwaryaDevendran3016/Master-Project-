@@ -1,0 +1,49 @@
+{
+  "image": "E07.jpg",
+  "diagram_type": "er_diagram",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Customer",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Cart",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "total",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "Cart"
+    ],
+    [
+      "name",
+      "Customer"
+    ],
+    [
+      "total",
+      "Cart"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Customer и Cart соединены линией без ромба",
+  "expected_issue": [
+    "direct_entity_link"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Под углом (примерно 15°)",
+  "note": "bbox is filled in after the photo is taken"
+}

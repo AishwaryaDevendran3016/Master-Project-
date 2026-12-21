@@ -1,0 +1,65 @@
+{
+  "image": "E01.jpg",
+  "diagram_type": "er_diagram",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Customer",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "places",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "email",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "date",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "places"
+    ],
+    [
+      "places",
+      "Order"
+    ],
+    [
+      "name",
+      "Customer"
+    ],
+    [
+      "email",
+      "Customer"
+    ],
+    [
+      "date",
+      "Order"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

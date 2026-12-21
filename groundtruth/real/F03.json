@@ -1,0 +1,68 @@
+{
+  "image": "F03.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Create Ord.",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Prod. in stock?",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "Deliver",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Out of stock",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Create Ord."
+    ],
+    [
+      "Create Ord.",
+      "Prod. in stock?"
+    ],
+    [
+      "Prod. in stock?",
+      "Deliver"
+    ],
+    [
+      "Deliver",
+      "End"
+    ],
+    [
+      "Prod. in stock?",
+      "Out of stock"
+    ]
+  ],
+  "edge_labels": {
+    "Prod. in stock?->Deliver": "Yes",
+    "Prod. in stock?->Out of stock": "No"
+  },
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

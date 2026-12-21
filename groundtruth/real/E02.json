@@ -1,0 +1,65 @@
+{
+  "image": "E02.jpg",
+  "diagram_type": "er_diagram",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Product",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "contains",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "id",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "price",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Order",
+      "contains"
+    ],
+    [
+      "contains",
+      "Product"
+    ],
+    [
+      "id",
+      "Order"
+    ],
+    [
+      "price",
+      "Product"
+    ],
+    [
+      "name",
+      "Product"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

@@ -1,0 +1,56 @@
+{
+  "image": "F02.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "Browse Products",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Add to Cart",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Pay",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Browse Products"
+    ],
+    [
+      "Browse Products",
+      "Add to Cart"
+    ],
+    [
+      "Add to Cart",
+      "Pay"
+    ],
+    [
+      "Pay",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}
