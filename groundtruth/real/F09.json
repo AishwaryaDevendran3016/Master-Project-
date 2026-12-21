@@ -6,32 +6,62 @@
     {
       "label": "Start",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        110,
+        10,
+        580,
+        160
+      ]
     },
     {
       "label": "Login",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        100,
+        240,
+        710,
+        250
+      ]
     },
     {
       "label": "Client registered?",
       "shape_type": "diamond",
-      "bbox": null
+      "bbox": [
+        70,
+        590,
+        630,
+        440
+      ]
     },
     {
       "label": "Checkout",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        60,
+        1060,
+        820,
+        350
+      ]
     },
     {
       "label": "End",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        100,
+        1470,
+        640,
+        240
+      ]
     },
     {
       "label": "Sign up",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        950,
+        650,
+        350,
+        290
+      ]
     }
   ],
   "edges": [
@@ -64,5 +94,5 @@
   "expected_issue": null,
   "has_dangling_connector": false,
   "photo_condition": "Под углом (примерно 15°)",
-  "note": "bbox is filled in after the photo is taken"
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
 }

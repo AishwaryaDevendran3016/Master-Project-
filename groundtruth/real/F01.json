@@ -6,37 +6,72 @@
     {
       "label": "Start",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        490,
+        10,
+        420,
+        140
+      ]
     },
     {
       "label": "Add to Cart",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        330,
+        170,
+        740,
+        185
+      ]
     },
     {
       "label": "Checkout",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        285,
+        420,
+        700,
+        270
+      ]
     },
     {
       "label": "Payment OK?",
       "shape_type": "diamond",
-      "bbox": null
+      "bbox": [
+        310,
+        755,
+        350,
+        235
+      ]
     },
     {
       "label": "Ship Order",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        360,
+        1075,
+        325,
+        175
+      ]
     },
     {
       "label": "End",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        265,
+        1265,
+        605,
+        135
+      ]
     },
     {
       "label": "Cancel",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        930,
+        730,
+        490,
+        110
+      ]
     }
   ],
   "edges": [
@@ -73,5 +108,5 @@
   "expected_issue": null,
   "has_dangling_connector": false,
   "photo_condition": "Аккуратно, сверху, при дневном свете",
-  "note": "bbox is filled in after the photo is taken"
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
 }

@@ -6,22 +6,42 @@
     {
       "label": "Start",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        170,
+        30,
+        910,
+        240
+      ]
     },
     {
       "label": "Add to Cart",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        110,
+        360,
+        1030,
+        280
+      ]
     },
     {
       "label": "Checkout",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        90,
+        730,
+        1120,
+        410
+      ]
     },
     {
       "label": "Pay",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        140,
+        1380,
+        960,
+        450
+      ]
     }
   ],
   "edges": [
@@ -45,5 +65,5 @@
   ],
   "has_dangling_connector": false,
   "photo_condition": "Аккуратно, сверху",
-  "note": "bbox is filled in after the photo is taken"
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
 }

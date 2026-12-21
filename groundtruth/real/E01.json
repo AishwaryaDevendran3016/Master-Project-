@@ -6,32 +6,62 @@
     {
       "label": "Customer",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        210,
+        470,
+        690,
+        290
+      ]
     },
     {
       "label": "Order",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        1660,
+        480,
+        680,
+        310
+      ]
     },
     {
       "label": "places",
       "shape_type": "diamond",
-      "bbox": null
+      "bbox": [
+        1000,
+        270,
+        560,
+        520
+      ]
     },
     {
       "label": "name",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        40,
+        180,
+        540,
+        120
+      ]
     },
     {
       "label": "email",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        80,
+        990,
+        400,
+        160
+      ]
     },
     {
       "label": "date",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        1840,
+        10,
+        510,
+        190
+      ]
     }
   ],
   "edges": [
@@ -61,5 +91,5 @@
   "expected_issue": null,
   "has_dangling_connector": false,
   "photo_condition": "Аккуратно, сверху",
-  "note": "bbox is filled in after the photo is taken"
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
 }

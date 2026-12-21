@@ -196,8 +196,12 @@ def build_graph(shapes, segments, binary=None):
         arrows = [s["arrow_point"] for s in group if s.get("arrow_point")]
         mid = [round((a[0] + b[0]) / 2, 1), round((a[1] + b[1]) / 2, 1)]
 
-        if na is None or nb is None or na == nb:
-            # Kept in the edge list so the validator can report it as dangling or a self-loop.
+        if na is not None and na == nb:
+            # Both ends at the same shape: in hand drawings this is almost always a piece of the
+            # shape's own outline (a corner that overshoots, a wavy edge), not a real self-loop.
+            continue
+        if na is None or nb is None:
+            # Kept in the edge list so the validator can report it as dangling.
             edges.append(EdgeRecord(eid, na, nb, False, len(group), mid, 0.2))
             continue
 
@@ -259,6 +263,8 @@ def find_leftover_connectors(binary, shapes, known_pairs=(), start_index=1):
         (_, _), (rw, rh), _ = cv2.minAreaRect(pts)
         if min(rw, rh) > 0 and max(rw, rh) / min(rw, rh) < CFG.dangling_min_elongation:
             continue                                   # compact blob: text or noise
+        if x <= 2 or y <= 2 or x + w >= W - 3 or y + h >= H - 3:
+            continue                                   # runs into the image border: page edge or margin line
         touched = set()
         r = m + CFG.dangling_touch_px
         for s in shapes:
@@ -279,6 +285,17 @@ def find_leftover_connectors(binary, shapes, known_pairs=(), start_index=1):
             src, tgt = (nb, na) if head == "a" else (na, nb)
             edges.append(EdgeRecord(f"E{k:03d}", src, tgt, head is not None, 1, mid, 0.5 if head else 0.4))
         elif len(touched) < 2:
+            # A loose connector must reach well away from the shapes; ink that hugs a shape's box is
+            # a piece of its outline (hand-drawn shapes are rarely closed or straight).
+            gx, gy = xs + x, ys + y
+            away = np.full(len(gx), np.inf)
+            for s in shapes:
+                bx, by, bw, bh = s.bbox
+                dx = np.maximum(np.maximum(bx - gx, 0), gx - (bx + bw))
+                dy = np.maximum(np.maximum(by - gy, 0), gy - (by + bh))
+                away = np.minimum(away, np.hypot(dx, dy))
+            if away.max() < CFG.dangling_min_len_px:
+                continue
             src = next(iter(touched)) if touched else None
             edges.append(EdgeRecord(f"E{k:03d}", src, None, False, 1, mid, 0.3))
         else:

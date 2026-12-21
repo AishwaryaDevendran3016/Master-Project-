@@ -6,22 +6,42 @@
     {
       "label": "Start",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        240,
+        20,
+        850,
+        260
+      ]
     },
     {
       "label": "Order",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        210,
+        370,
+        660,
+        410
+      ]
     },
     {
       "label": "Payment",
       "shape_type": "rectangle",
-      "bbox": null
+      "bbox": [
+        190,
+        940,
+        650,
+        450
+      ]
     },
     {
       "label": "End",
       "shape_type": "ellipse",
-      "bbox": null
+      "bbox": [
+        190,
+        1560,
+        660,
+        400
+      ]
     }
   ],
   "edges": [
@@ -45,5 +65,5 @@
   ],
   "has_dangling_connector": true,
   "photo_condition": "Аккуратно, сверху",
-  "note": "bbox is filled in after the photo is taken"
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
 }

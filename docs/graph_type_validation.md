@@ -185,9 +185,43 @@ are input/output and document symbols); dotted notebook paper, ring binding, a p
 shadows, and `E02.jpg` is rotated by 90°. These belong in a "hard" subset; a "clean" subset on plain
 paper with closed rectangles is still needed.
 
-Next steps: shape detection that tolerates gaps (stage 3); evaluating stages 6–8 on real photos with
-annotated shapes as input, so the graph, type and validation modules are measured independently of
-stage 3.
+### Stages 6–8 with annotated shapes ("oracle" input)
+
+To measure stages 6–8 independently of stage 3, `evaluate_real_oracle.py` replaces shape detection
+and OCR with the hand-annotated boxes and labels in `groundtruth/real/` (boxes in working-image
+pixels). Line detection and stages 6–8 run unchanged. Split: tuning = F01, F05, F09, E01
+(used to adjust stage 6); test = F02–F04, F06–F08, E02 (run once).
+
+| Real photos, oracle shapes | Tuning (4) | Test (7) |
+|---|---|---|
+| Diagram type correct | 3/4 | 5/7 |
+| Diagram type correct without any text | 2/4 | 4/7 |
+| Edge F1 (mean) | 0.67 | 0.62 |
+| Deliberate errors found | 1/1 | 2/3 |
+| Valid diagrams with a false alarm | 3/3 | 4/4 |
+
+Changes made on the tuning photos (stage 6): connectors whose both ends touch the same shape are
+dropped as outline fragments (hand-drawn corners overshoot); leftover ink that runs into the image
+border (page edge, margin line) or stays close to a shape's box is no longer reported as a dangling
+connector. The synthetic results above are unchanged by this.
+
+Error analysis:
+- **Short arrows are lost (main cause of missing edges and false alarms).** On paper, arrows between
+  shapes are short (often 20–60 px), shapes are slanted, and the rectangular boxes of neighbouring
+  shapes overlap. The arrow then lies inside the boxes and is erased together with the shapes. The
+  pipeline describes a shape only by its bounding box; stage 3 would need to provide the shape's
+  outline (contour or polygon) so that stages 3 and 6 can erase exactly the shape and keep the arrow.
+- **Missing edges cause most false alarms:** a lost arrow makes a valid flowchart look disconnected
+  (`isolated_node`, `dead_end`, `no_start`).
+- **Arrow direction** is sometimes reversed when a label ("Yes") or an outline corner sits next to
+  the line end; the arrowheads on paper are also small and drawn in one stroke with the line.
+- ER diagrams work much better (E01: all edges correct; E02: one of five missing), because their
+  connectors are long and have no direction.
+- Diagram type fails when too few connectors are found (F09, F06, E02 → `unknown`): the decision
+  correctly says "not sure" instead of guessing.
+
+Next steps: shape outlines instead of boxes from stage 3 (team decision, affects the shared schema);
+then re-run `evaluate_real_oracle.py` and the full pipeline on all 16 photos.
 
 ## Limitations
 - **Synthetic data only.** Straight lines, printed font, one diagram per image. Real handwriting
