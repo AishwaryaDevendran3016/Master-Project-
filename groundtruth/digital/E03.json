@@ -1,0 +1,81 @@
+{
+  "image": "E03.png",
+  "diagram_type": "er_diagram",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Client",
+      "shape_type": "rectangle",
+      "bbox": [
+        146,
+        385,
+        842,
+        223
+      ]
+    },
+    {
+      "label": "Payment",
+      "shape_type": "rectangle",
+      "bbox": [
+        2180,
+        302,
+        1107,
+        339
+      ]
+    },
+    {
+      "label": "pays",
+      "shape_type": "diamond",
+      "bbox": [
+        1034,
+        281,
+        849,
+        582
+      ]
+    },
+    {
+      "label": "amount",
+      "shape_type": "ellipse",
+      "bbox": [
+        1987,
+        79,
+        728,
+        171
+      ]
+    },
+    {
+      "label": "method",
+      "shape_type": "ellipse",
+      "bbox": [
+        2070,
+        718,
+        1096,
+        576
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Client",
+      "pays"
+    ],
+    [
+      "pays",
+      "Payment"
+    ],
+    [
+      "amount",
+      "Payment"
+    ],
+    [
+      "method",
+      "Payment"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

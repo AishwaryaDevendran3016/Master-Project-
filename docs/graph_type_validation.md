@@ -220,6 +220,33 @@ Error analysis:
 - Diagram type fails when too few connectors are found (F09, F06, E02 → `unknown`): the decision
   correctly says "not sure" instead of guessing.
 
+### Digital hand-drawn sketches (22 Dec 2026)
+
+8 further diagrams (E03–E07, and F01, F02, F05 drawn again) were drawn by hand with mouse/touch
+in a paint program, not on paper: `data/digital_sketches/`, ground truth with annotated boxes in
+`groundtruth/digital/`. Clean white background, thin 1–2 px strokes, no photo effects. Nothing was
+tuned on this set; it was run once.
+
+| Digital sketches, oracle shapes (8) | Result |
+|---|---|
+| Diagram type correct | 8/8 (also 8/8 without any text) |
+| Edge F1 (mean) | 0.87 (ER 0.93, flowcharts 0.77) |
+| Deliberate errors found | 4/4 (`isolated_node`, `relationship_entities`, `direct_entity_link`, `decision_branches`) |
+| Valid diagrams with a false alarm | 3/4 |
+
+Compared with the paper photos (test split: type 5/7, edge F1 0.62, errors 2/3), the same modules do
+much better on clean strokes: the remaining gap on paper is caused mainly by the image (short
+arrows, overlapping boxes, page artefacts), not by the graph, type or validation logic.
+
+Remaining errors on the sketches: flowchart arrow directions are reversed in 3 cases (the
+arrowheads are a few pixels wide and merge into the target shape's outline), and 3 short ER lines
+that end inside an annotated box are lost; each lost edge then causes the false alarm on that
+diagram (for example `no_start` or `isolated_node`).
+
+In the full pipeline (with stage 3), shape detection also misses most shapes on these sketches
+(for example the diamond and both ellipses in `E04.png`), although the strokes are clean and the
+outlines almost closed.
+
 Next steps: shape outlines instead of boxes from stage 3 (team decision, affects the shared schema);
 then re-run `evaluate_real_oracle.py` and the full pipeline on all 16 photos.
 

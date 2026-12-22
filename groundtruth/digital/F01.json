@@ -1,0 +1,112 @@
+{
+  "image": "F01.png",
+  "diagram_type": "flowchart",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        246,
+        24,
+        368,
+        113
+      ]
+    },
+    {
+      "label": "Add to Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        145,
+        172,
+        612,
+        141
+      ]
+    },
+    {
+      "label": "Checkout",
+      "shape_type": "rectangle",
+      "bbox": [
+        125,
+        388,
+        683,
+        178
+      ]
+    },
+    {
+      "label": "Payment OK?",
+      "shape_type": "diamond",
+      "bbox": [
+        283,
+        596,
+        303,
+        216
+      ]
+    },
+    {
+      "label": "Ship Order",
+      "shape_type": "rectangle",
+      "bbox": [
+        202,
+        840,
+        606,
+        182
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        267,
+        1087,
+        525,
+        145
+      ]
+    },
+    {
+      "label": "Cancel",
+      "shape_type": "ellipse",
+      "bbox": [
+        954,
+        622,
+        471,
+        152
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Add to Cart"
+    ],
+    [
+      "Add to Cart",
+      "Checkout"
+    ],
+    [
+      "Checkout",
+      "Payment OK?"
+    ],
+    [
+      "Payment OK?",
+      "Ship Order"
+    ],
+    [
+      "Ship Order",
+      "End"
+    ],
+    [
+      "Payment OK?",
+      "Cancel"
+    ]
+  ],
+  "edge_labels": {
+    "Payment OK?->Ship Order": "Yes",
+    "Payment OK?->Cancel": "No"
+  },
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

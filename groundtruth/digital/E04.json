@@ -1,0 +1,81 @@
+{
+  "image": "E04.png",
+  "diagram_type": "er_diagram",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Buyer",
+      "shape_type": "rectangle",
+      "bbox": [
+        59,
+        547,
+        1273,
+        332
+      ]
+    },
+    {
+      "label": "Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        2187,
+        462,
+        803,
+        393
+      ]
+    },
+    {
+      "label": "owns",
+      "shape_type": "diamond",
+      "bbox": [
+        1592,
+        511,
+        445,
+        489
+      ]
+    },
+    {
+      "label": "id",
+      "shape_type": "ellipse",
+      "bbox": [
+        188,
+        93,
+        952,
+        212
+      ]
+    },
+    {
+      "label": "total",
+      "shape_type": "ellipse",
+      "bbox": [
+        2074,
+        995,
+        839,
+        341
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Buyer",
+      "owns"
+    ],
+    [
+      "owns",
+      "Cart"
+    ],
+    [
+      "id",
+      "Buyer"
+    ],
+    [
+      "total",
+      "Cart"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

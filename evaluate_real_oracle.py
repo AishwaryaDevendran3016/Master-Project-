@@ -6,8 +6,11 @@ Line detection (stage 3) and everything from stage 6 on run as in the real pipel
 what the graph, diagram type and validation modules can do on real handwriting once the shapes
 are known.
 
-Usage:  python evaluate_real_oracle.py [split]     split: tuning | test | all (default all)
-Reads   data/real_photos/<ID>.jpg and groundtruth/real/<ID>.json
+Usage:  python evaluate_real_oracle.py [split] [set]
+        split: tuning | test | digital | all (default all)
+        set:   real    -> data/real_photos/<ID>.jpg      + groundtruth/real/<ID>.json (paper photos)
+               digital -> data/digital_sketches/<ID>.png + groundtruth/digital/<ID>.json
+                          (drawn by hand with mouse/touch in a paint program)
 """
 import csv
 import glob
@@ -62,10 +65,12 @@ def edge_scores(shapes, edges, gt, directed):
 
 def main():
     split = sys.argv[1] if len(sys.argv) > 1 else "all"
+    dataset = sys.argv[2] if len(sys.argv) > 2 else "real"
+    folder, ext = {"real": ("real_photos", ".jpg"), "digital": ("digital_sketches", ".png")}[dataset]
     rows = []
-    for gpath in sorted(glob.glob("groundtruth/real/*.json")):
+    for gpath in sorted(glob.glob(f"groundtruth/{dataset}/*.json")):
         gt = json.load(open(gpath, encoding="utf-8"))
-        photo = os.path.join("data", "real_photos", os.path.splitext(os.path.basename(gpath))[0] + ".jpg")
+        photo = os.path.join("data", folder, os.path.splitext(os.path.basename(gpath))[0] + ext)
         if not os.path.exists(photo) or (split != "all" and gt["split"] != split):
             continue
         if any(s["bbox"] is None for s in gt["shapes"]):
@@ -77,7 +82,7 @@ def main():
         codes = sorted({i.code for i in issues if i.code not in IGNORED and i.severity in ("error", "warning")})
         expected = gt["expected_issue"] or []
         rows.append({
-            "id": os.path.basename(photo)[:-4], "split": gt["split"], "type": gt["diagram_type"],
+            "id": os.path.splitext(os.path.basename(photo))[0], "split": gt["split"], "type": gt["diagram_type"],
             "defect": gt["defect"], "predicted_type": dtype, "type_ok": dtype == gt["diagram_type"],
             "type_ok_without_text": dtype_notext == gt["diagram_type"],
             "edge_precision": round(p, 3), "edge_recall": round(r, 3), "edge_f1": round(f1, 3),
@@ -107,7 +112,7 @@ def main():
         if valid:
             print(f"Valid diagrams with a false alarm: {sum(bool(r['false_alarm']) for r in valid)}/{len(valid)}")
         os.makedirs("out", exist_ok=True)
-        out = os.path.join("out", f"real_oracle_{split}.csv")
+        out = os.path.join("out", f"{dataset}_oracle_{split}.csv")
         with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()
