@@ -75,18 +75,44 @@ def rotate(img, angle, border):
     return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderValue=border)
 
 
-def _alignment_score(binary):
-    # Horizontal strokes make strong peaks in the row sums.
-    return float(np.var(binary.sum(axis=1, dtype=np.float64)))
+def _line_angles(binary, max_angle):
+    """Angles of long, nearly horizontal strokes in degrees, one per stroke."""
+    side = min(binary.shape[:2])
+    lines = cv2.HoughLinesP(binary, 1, np.pi / 360, threshold=80,
+                            minLineLength=int(0.12 * side), maxLineGap=int(0.01 * side))
+    if lines is None:
+        return []
+    # Several Hough lines can lie on one stroke: keep the longest line per place.
+    kept = []
+    for x1, y1, x2, y2 in sorted(lines.reshape(-1, 4).tolist(),
+                                 key=lambda l: -np.hypot(l[2] - l[0], l[3] - l[1])):
+        angle = np.degrees(np.arctan2(y2 - y1, x2 - x1))
+        if abs(angle) > max_angle:
+            continue
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        if all(abs(cy - k[2]) > 0.02 * side or abs(cx - k[1]) > 0.12 * side for k in kept):
+            kept.append((angle, cx, cy))
+    return [k[0] for k in kept]
 
 
-def estimate_skew(binary, max_angle=10.0, step=0.5):
-    best_angle, best_score = 0.0, _alignment_score(binary)
-    for angle in np.arange(-max_angle, max_angle + step, step):
-        score = _alignment_score(rotate(binary, float(angle), 0))
-        if score > best_score:
-            best_angle, best_score = float(angle), score
-    return best_angle
+def estimate_skew(binary, max_angle=10.0, min_lines=4, max_spread=1.5):
+    """Page rotation in degrees, measured on long strokes only.
+
+    Handwriting and sloping hand-drawn boxes must not rotate the page. The angle is used only if
+    several long horizontal lines agree on it and the vertical lines are turned the same way
+    (a really rotated page turns both). Otherwise the page is left as it is (0.0).
+    """
+    horizontal = _line_angles(binary, max_angle)
+    if len(horizontal) < min_lines:
+        return 0.0
+    middle = float(np.median(horizontal))
+    spread = float(np.median(np.abs(np.array(horizontal) - middle)))
+    if spread > max_spread or abs(middle) < 1.0:
+        return 0.0
+    vertical = _line_angles(cv2.rotate(binary, cv2.ROTATE_90_CLOCKWISE), max_angle)
+    if len(vertical) >= 2 and abs(float(np.median(vertical)) - middle) > 2.5:
+        return 0.0
+    return round(middle, 1)
 
 
 def preprocess(img):
