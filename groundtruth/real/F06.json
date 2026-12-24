@@ -1,0 +1,69 @@
+{
+  "image": "F06.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        170,
+        30,
+        910,
+        240
+      ]
+    },
+    {
+      "label": "Add to Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        110,
+        360,
+        1030,
+        280
+      ]
+    },
+    {
+      "label": "Checkout",
+      "shape_type": "rectangle",
+      "bbox": [
+        90,
+        730,
+        1120,
+        410
+      ]
+    },
+    {
+      "label": "Pay",
+      "shape_type": "rectangle",
+      "bbox": [
+        140,
+        1380,
+        960,
+        450
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Add to Cart"
+    ],
+    [
+      "Add to Cart",
+      "Checkout"
+    ],
+    [
+      "Checkout",
+      "Pay"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Процесс обрывается на Pay, нет End",
+  "expected_issue": [
+    "dead_end"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

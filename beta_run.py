@@ -66,7 +66,7 @@ def main():
     else:
         print("RESULT: PARTIAL. Check the warnings and the overlay in out/ before using the output.")
     for i in result["issues"]:
-        print(f"  - [{i['code']}] {i['message']} {i['location'] or ''}")
+        print(f"  - {i.get('severity', 'warning'):7} [{i['code']}] {i['message']} {i['location'] or ''}")
 
 
 if __name__ == "__main__":

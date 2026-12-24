@@ -1,0 +1,54 @@
+{
+  "image": "E06.jpg",
+  "diagram_type": "er_diagram",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Delivery",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "delivers",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "date",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "address",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "delivers",
+      "Delivery"
+    ],
+    [
+      "date",
+      "Order"
+    ],
+    [
+      "address",
+      "Delivery"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Ромб delivers соединён только с Delivery, линии к Order нет",
+  "expected_issue": [
+    "relationship_entities"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

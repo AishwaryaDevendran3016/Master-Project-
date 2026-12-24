@@ -1,0 +1,79 @@
+{
+  "image": "E06.png",
+  "diagram_type": "er_diagram",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": [
+        54,
+        359,
+        723,
+        388
+      ]
+    },
+    {
+      "label": "Delivery",
+      "shape_type": "rectangle",
+      "bbox": [
+        1726,
+        363,
+        847,
+        366
+      ]
+    },
+    {
+      "label": "delivers",
+      "shape_type": "diamond",
+      "bbox": [
+        829,
+        295,
+        748,
+        582
+      ]
+    },
+    {
+      "label": "date",
+      "shape_type": "ellipse",
+      "bbox": [
+        19,
+        35,
+        629,
+        162
+      ]
+    },
+    {
+      "label": "address",
+      "shape_type": "ellipse",
+      "bbox": [
+        1784,
+        945,
+        831,
+        312
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "delivers",
+      "Delivery"
+    ],
+    [
+      "date",
+      "Order"
+    ],
+    [
+      "address",
+      "Delivery"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Ромб delivers соединён только с Delivery, линии к Order нет",
+  "expected_issue": [
+    "relationship_entities"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

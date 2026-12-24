@@ -1,0 +1,93 @@
+{
+  "image": "E05.png",
+  "diagram_type": "er_diagram",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Customer",
+      "shape_type": "rectangle",
+      "bbox": [
+        42,
+        430,
+        1326,
+        272
+      ]
+    },
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": [
+        2660,
+        468,
+        674,
+        249
+      ]
+    },
+    {
+      "label": "places",
+      "shape_type": "diamond",
+      "bbox": [
+        1883,
+        264,
+        638,
+        649
+      ]
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": [
+        147,
+        42,
+        777,
+        247
+      ]
+    },
+    {
+      "label": "email",
+      "shape_type": "ellipse",
+      "bbox": [
+        196,
+        1057,
+        1468,
+        258
+      ]
+    },
+    {
+      "label": "date",
+      "shape_type": "ellipse",
+      "bbox": [
+        2574,
+        47,
+        694,
+        289
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "places"
+    ],
+    [
+      "places",
+      "Order"
+    ],
+    [
+      "name",
+      "Customer"
+    ],
+    [
+      "date",
+      "Order"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Атрибут email не соединён ни с чем",
+  "expected_issue": [
+    "isolated_node"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

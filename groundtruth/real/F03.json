@@ -1,0 +1,98 @@
+{
+  "image": "F03.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        110,
+        40,
+        720,
+        190
+      ]
+    },
+    {
+      "label": "Create Ord.",
+      "shape_type": "rectangle",
+      "bbox": [
+        30,
+        350,
+        430,
+        270
+      ]
+    },
+    {
+      "label": "Prod. in stock?",
+      "shape_type": "diamond",
+      "bbox": [
+        0,
+        780,
+        420,
+        320
+      ]
+    },
+    {
+      "label": "Deliver",
+      "shape_type": "rectangle",
+      "bbox": [
+        70,
+        1190,
+        690,
+        320
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        100,
+        1540,
+        770,
+        330
+      ]
+    },
+    {
+      "label": "Out of stock",
+      "shape_type": "ellipse",
+      "bbox": [
+        710,
+        760,
+        670,
+        250
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Create Ord."
+    ],
+    [
+      "Create Ord.",
+      "Prod. in stock?"
+    ],
+    [
+      "Prod. in stock?",
+      "Deliver"
+    ],
+    [
+      "Deliver",
+      "End"
+    ],
+    [
+      "Prod. in stock?",
+      "Out of stock"
+    ]
+  ],
+  "edge_labels": {
+    "Prod. in stock?->Deliver": "Yes",
+    "Prod. in stock?->Out of stock": "No"
+  },
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

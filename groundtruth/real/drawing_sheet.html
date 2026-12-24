@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рукописные тестовые диаграммы</title>
+<meta name="claude:search" content="Printable sheet of 16 diagram templates to redraw by hand and photograph: flowcharts and Chen ER diagrams about an online shop, some with deliberate notation errors. Each card shows the diagram, whether it contains an error, and how to photograph it. A test-set drawing guide for handwritten diagram recognition.">
+<style>
+:root { color-scheme:light; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --bg:#fafaf7; --red:#c0392b; --green:#2e7d4f; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+h1 { font-size:26px; margin:0 0 6px; }
+.lead { color:var(--muted); margin:0 0 20px; }
+.rules { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:28px; }
+.rules h2 { font-size:16px; margin:0 0 8px; }
+.rules ol { margin:0; padding-left:20px; }
+.rules li { margin:3px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; break-inside:avoid; page-break-inside:avoid; }
+.card header { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+.id { font-weight:700; font-size:18px; }
+.title { flex:1; font-weight:600; }
+.kind { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:1px 8px; white-space:nowrap; }
+.ok { color:var(--green); font-size:13px; }
+.err { color:var(--red); font-size:13px; }
+.pic { margin:8px 0; }
+.dia { width:100%; max-width:480px; height:auto; display:block; margin:0 auto; }
+.sh { fill:#fff; stroke:var(--ink); stroke-width:1.8; }
+.ln { stroke:var(--ink); stroke-width:1.8; }
+.ln.bad { stroke:var(--red); stroke-dasharray:0; }
+.tx { fill:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+.el { fill:var(--ink); font-size:15px; font-weight:600; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+.meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:13px; color:var(--muted); }
+.hint { font-size:13px; margin-top:4px; }
+code { background:#f2f2f0; padding:0 4px; border-radius:4px; }
+@media print { body { background:#fff; } .grid { grid-template-columns:1fr 1fr; } .card { border-color:#999; } }
+</style></head><body><main>
+<h1>Рукописные тестовые диаграммы — 16 штук</h1>
+<p class="lead">Тема: интернет-магазин. 9 flowchart’ов и 7 ER-диаграмм, из них 7 — с намеренной ошибкой. Перерисуй каждую от руки и сфотографируй.</p>
+<div class="rules"><h2>Как рисовать и фотографировать</h2><ol>
+<li>Одна диаграмма — один лист A4. Белая бумага без клеток и линеек.</li>
+<li>Тёмная ручка или фломастер, линии толще обычной ручки.</li>
+<li>Перерисуй <b>своим почерком</b>, не копируй идеально. Расположение может немного отличаться — главное, те же фигуры, надписи и соединения.</li>
+<li>Стрелки рисуй с наконечником «галочкой» (V). В ER-диаграммах линии <b>без</b> стрелок.</li>
+<li>Не пиши номер (F01 и т. д.) на листе — его увидит распознавание текста. Вместо этого назови файл фото так, как указано на карточке, или просто пришли фото в этом же порядке.</li>
+<li>Фотографируй по подсказке 📷 на карточке. Лист должен быть виден целиком.</li>
+<li>Ошибки рисуй именно так, как описано красным, — больше ничего не меняй.</li>
+</ol></div>
+<div class="grid">
+<section class="card">
+  <header><span class="id">F01</span><span class="title">Оформление заказа</span><span class="kind">Flowchart</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 470 626" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="410" x2="150" y2="456" class="ln" marker-end="url(#ah)"/>
+<text x="160" y="437" class="el">Yes</text>
+<line x1="150" y1="506" x2="150" y2="552" class="ln" marker-end="url(#ah)"/>
+<line x1="242" y1="368" x2="313" y2="368" class="ln" marker-end="url(#ah)"/>
+<text x="278" y="360" class="el" text-anchor="middle">No</text>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Add to Cart</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="17">Checkout</text>
+<polygon points="150,326 242,368 150,410 58,368" class="sh"/>
+<text x="150" y="372" text-anchor="middle" class="tx" font-size="17">Payment OK?</text>
+<rect x="70" y="456" width="160" height="50" class="sh"/>
+<text x="150" y="485" text-anchor="middle" class="tx" font-size="17">Ship Order</text>
+<ellipse cx="150" cy="576" rx="62" ry="24" class="sh"/>
+<text x="150" y="580" text-anchor="middle" class="tx" font-size="17">End</text>
+<ellipse cx="375" cy="368" rx="62" ry="24" class="sh"/>
+<text x="375" y="372" text-anchor="middle" class="tx" font-size="17">Cancel</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху, при дневном свете</span><span>Файл: <code>F01.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F02</span><span class="title">Покупка без развилки</span><span class="kind">Flowchart</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 470 496" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="376" x2="150" y2="422" class="ln" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="14">Browse Products</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="17">Add to Cart</text>
+<rect x="70" y="326" width="160" height="50" class="sh"/>
+<text x="150" y="355" text-anchor="middle" class="tx" font-size="17">Pay</text>
+<ellipse cx="150" cy="446" rx="62" ry="24" class="sh"/>
+<text x="150" y="450" text-anchor="middle" class="tx" font-size="17">End</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>F02.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F03</span><span class="title">Сокращения</span><span class="kind">Flowchart</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 470 530" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="314" x2="150" y2="360" class="ln" marker-end="url(#ah)"/>
+<text x="160" y="341" class="el">Yes</text>
+<line x1="150" y1="410" x2="150" y2="456" class="ln" marker-end="url(#ah)"/>
+<line x1="242" y1="272" x2="313" y2="272" class="ln" marker-end="url(#ah)"/>
+<text x="278" y="264" class="el" text-anchor="middle">No</text>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Create Ord.</text>
+<polygon points="150,230 242,272 150,314 58,272" class="sh"/>
+<text x="150" y="276" text-anchor="middle" class="tx" font-size="14">Prod. in stock?</text>
+<rect x="70" y="360" width="160" height="50" class="sh"/>
+<text x="150" y="389" text-anchor="middle" class="tx" font-size="17">Deliver</text>
+<ellipse cx="150" cy="480" rx="62" ry="24" class="sh"/>
+<text x="150" y="484" text-anchor="middle" class="tx" font-size="17">End</text>
+<ellipse cx="375" cy="272" rx="62" ry="24" class="sh"/>
+<text x="375" y="276" text-anchor="middle" class="tx" font-size="17">Out of stock</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>F03.jpg</code></span></div>
+  <div class="hint">✎ Пиши сокращения именно так, с точкой: Ord., Prod.</div>
+</section><section class="card">
+  <header><span class="id">F04</span><span class="title">Синонимы, небрежно</span><span class="kind">Flowchart</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 470 496" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="376" x2="150" y2="422" class="ln" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="14">Buyer places order</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="14">Check payment</text>
+<rect x="70" y="326" width="160" height="50" class="sh"/>
+<text x="150" y="355" text-anchor="middle" class="tx" font-size="14">Send delivery</text>
+<ellipse cx="150" cy="446" rx="62" ry="24" class="sh"/>
+<text x="150" y="450" text-anchor="middle" class="tx" font-size="17">End</text>
+</svg></div>
+  <div class="meta"><span>📷 Рисуй быстро и небрежно, как на лекции</span><span>Файл: <code>F04.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F05</span><span class="title">Ошибка: у развилки одна ветка</span><span class="kind">Flowchart</span></header>
+  <div class="err"><b>Ошибка специально:</b> У ромба только один выход (Yes), ветки No нет</div>
+  <div class="pic"><svg viewBox="0 0 470 530" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="314" x2="150" y2="360" class="ln" marker-end="url(#ah)"/>
+<text x="160" y="341" class="el">Yes</text>
+<line x1="150" y1="410" x2="150" y2="456" class="ln" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Login</text>
+<polygon points="150,230 242,272 150,314 58,272" class="sh"/>
+<text x="150" y="276" text-anchor="middle" class="tx" font-size="14">Customer registered?</text>
+<rect x="70" y="360" width="160" height="50" class="sh"/>
+<text x="150" y="389" text-anchor="middle" class="tx" font-size="17">Show Cart</text>
+<ellipse cx="150" cy="480" rx="62" ry="24" class="sh"/>
+<text x="150" y="484" text-anchor="middle" class="tx" font-size="17">End</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>F05.jpg</code></span></div>
+  <div class="hint">✎ Не рисуй вторую стрелку из ромба</div>
+</section><section class="card">
+  <header><span class="id">F06</span><span class="title">Ошибка: нет End</span><span class="kind">Flowchart</span></header>
+  <div class="err"><b>Ошибка специально:</b> Процесс обрывается на Pay, нет End</div>
+  <div class="pic"><svg viewBox="0 0 470 401" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Add to Cart</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="17">Checkout</text>
+<rect x="70" y="326" width="160" height="50" class="sh"/>
+<text x="150" y="355" text-anchor="middle" class="tx" font-size="17">Pay</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>F06.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F07</span><span class="title">Ошибка: стрелка в пустоту</span><span class="kind">Flowchart</span></header>
+  <div class="err"><b>Ошибка специально:</b> Из Payment вправо идёт стрелка, которая ни к чему не ведёт</div>
+  <div class="pic"><svg viewBox="0 0 470 400" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<line x1="230" y1="255" x2="350" y2="285" class="ln bad" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Order</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="17">Payment</text>
+<ellipse cx="150" cy="350" rx="62" ry="24" class="sh"/>
+<text x="150" y="354" text-anchor="middle" class="tx" font-size="17">End</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>F07.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F08</span><span class="title">Ошибка: блок ни с чем не соединён</span><span class="kind">Flowchart</span></header>
+  <div class="err"><b>Ошибка специально:</b> Блок Delivery стоит отдельно, без стрелок</div>
+  <div class="pic"><svg viewBox="0 0 470 400" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="280" x2="150" y2="326" class="ln" marker-end="url(#ah)"/>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Cart</text>
+<rect x="70" y="230" width="160" height="50" class="sh"/>
+<text x="150" y="259" text-anchor="middle" class="tx" font-size="17">Payment</text>
+<ellipse cx="150" cy="350" rx="62" ry="24" class="sh"/>
+<text x="150" y="354" text-anchor="middle" class="tx" font-size="17">End</text>
+<rect x="295" y="170" width="160" height="50" class="sh"/>
+<text x="375" y="199" text-anchor="middle" class="tx" font-size="17">Delivery</text>
+</svg></div>
+  <div class="meta"><span>📷 Под углом (примерно 15°)</span><span>Файл: <code>F08.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">F09</span><span class="title">Регистрация клиента</span><span class="kind">Flowchart</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 470 530" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="150" y1="88" x2="150" y2="134" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="184" x2="150" y2="230" class="ln" marker-end="url(#ah)"/>
+<line x1="150" y1="314" x2="150" y2="360" class="ln" marker-end="url(#ah)"/>
+<text x="160" y="341" class="el">Yes</text>
+<line x1="150" y1="410" x2="150" y2="456" class="ln" marker-end="url(#ah)"/>
+<line x1="242" y1="272" x2="313" y2="272" class="ln" marker-end="url(#ah)"/>
+<text x="278" y="264" class="el" text-anchor="middle">No</text>
+<ellipse cx="150" cy="64" rx="62" ry="24" class="sh"/>
+<text x="150" y="68" text-anchor="middle" class="tx" font-size="17">Start</text>
+<rect x="70" y="134" width="160" height="50" class="sh"/>
+<text x="150" y="163" text-anchor="middle" class="tx" font-size="17">Login</text>
+<polygon points="150,230 242,272 150,314 58,272" class="sh"/>
+<text x="150" y="276" text-anchor="middle" class="tx" font-size="14">Client registered?</text>
+<rect x="70" y="360" width="160" height="50" class="sh"/>
+<text x="150" y="389" text-anchor="middle" class="tx" font-size="17">Checkout</text>
+<ellipse cx="150" cy="480" rx="62" ry="24" class="sh"/>
+<text x="150" y="484" text-anchor="middle" class="tx" font-size="17">End</text>
+<ellipse cx="375" cy="272" rx="62" ry="24" class="sh"/>
+<text x="375" y="276" text-anchor="middle" class="tx" font-size="17">Sign up</text>
+</svg></div>
+  <div class="meta"><span>📷 Под углом (примерно 15°)</span><span>Файл: <code>F09.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E01</span><span class="title">Клиент оформляет заказ</span><span class="kind">ER-диаграмма</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="188" y2="160" class="ln"/>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="53" y1="69" x2="84" y2="135" class="ln"/>
+<line x1="95" y1="251" x2="95" y2="185" class="ln"/>
+<line x1="490" y1="69" x2="472" y2="135" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Customer</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Order</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">places</text>
+<ellipse cx="45" cy="50" rx="48" ry="19" class="sh"/>
+<text x="45" y="54" text-anchor="middle" class="tx" font-size="17">name</text>
+<ellipse cx="95" cy="270" rx="48" ry="19" class="sh"/>
+<text x="95" y="274" text-anchor="middle" class="tx" font-size="17">email</text>
+<ellipse cx="495" cy="50" rx="48" ry="19" class="sh"/>
+<text x="495" y="54" text-anchor="middle" class="tx" font-size="17">date</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>E01.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E02</span><span class="title">Заказ содержит товар</span><span class="kind">ER-диаграмма</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="188" y2="160" class="ln"/>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="95" y1="69" x2="95" y2="135" class="ln"/>
+<line x1="440" y1="69" x2="458" y2="135" class="ln"/>
+<line x1="465" y1="251" x2="465" y2="185" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Order</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Product</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">contains</text>
+<ellipse cx="95" cy="50" rx="48" ry="19" class="sh"/>
+<text x="95" y="54" text-anchor="middle" class="tx" font-size="17">id</text>
+<ellipse cx="435" cy="50" rx="48" ry="19" class="sh"/>
+<text x="435" y="54" text-anchor="middle" class="tx" font-size="17">price</text>
+<ellipse cx="465" cy="270" rx="48" ry="19" class="sh"/>
+<text x="465" y="274" text-anchor="middle" class="tx" font-size="17">name</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>E02.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E03</span><span class="title">Синонимы</span><span class="kind">ER-диаграмма</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="188" y2="160" class="ln"/>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="440" y1="69" x2="458" y2="135" class="ln"/>
+<line x1="465" y1="251" x2="465" y2="185" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Client</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Payment</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">pays</text>
+<ellipse cx="435" cy="50" rx="48" ry="19" class="sh"/>
+<text x="435" y="54" text-anchor="middle" class="tx" font-size="17">amount</text>
+<ellipse cx="465" cy="270" rx="48" ry="19" class="sh"/>
+<text x="465" y="274" text-anchor="middle" class="tx" font-size="17">method</text>
+</svg></div>
+  <div class="meta"><span>📷 Небрежно, как на лекции</span><span>Файл: <code>E03.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E04</span><span class="title">Корзина покупателя</span><span class="kind">ER-диаграмма</span></header>
+  <div class="ok">Правильная диаграмма</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="188" y2="160" class="ln"/>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="95" y1="69" x2="95" y2="135" class="ln"/>
+<line x1="465" y1="251" x2="465" y2="185" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Buyer</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Cart</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">owns</text>
+<ellipse cx="95" cy="50" rx="48" ry="19" class="sh"/>
+<text x="95" y="54" text-anchor="middle" class="tx" font-size="17">id</text>
+<ellipse cx="465" cy="270" rx="48" ry="19" class="sh"/>
+<text x="465" y="274" text-anchor="middle" class="tx" font-size="17">total</text>
+</svg></div>
+  <div class="meta"><span>📷 С тенью от руки или телефона</span><span>Файл: <code>E04.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E05</span><span class="title">Ошибка: атрибут висит</span><span class="kind">ER-диаграмма</span></header>
+  <div class="err"><b>Ошибка специально:</b> Атрибут email не соединён ни с чем</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="188" y2="160" class="ln"/>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="95" y1="69" x2="95" y2="135" class="ln"/>
+<line x1="490" y1="69" x2="472" y2="135" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Customer</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Order</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">places</text>
+<ellipse cx="95" cy="50" rx="48" ry="19" class="sh"/>
+<text x="95" y="54" text-anchor="middle" class="tx" font-size="17">name</text>
+<ellipse cx="95" cy="270" rx="48" ry="19" class="sh"/>
+<text x="95" y="274" text-anchor="middle" class="tx" font-size="17">email</text>
+<ellipse cx="495" cy="50" rx="48" ry="19" class="sh"/>
+<text x="495" y="54" text-anchor="middle" class="tx" font-size="17">date</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>E05.jpg</code></span></div>
+  <div class="hint">✎ Нарисуй эллипс email, но без линии</div>
+</section><section class="card">
+  <header><span class="id">E06</span><span class="title">Ошибка: связь только с одной сущностью</span><span class="kind">ER-диаграмма</span></header>
+  <div class="err"><b>Ошибка специально:</b> Ромб delivers соединён только с Delivery, линии к Order нет</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="372" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="95" y1="69" x2="95" y2="135" class="ln"/>
+<line x1="465" y1="251" x2="465" y2="185" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Order</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Delivery</text>
+<polygon points="280,118 372,160 280,202 188,160" class="sh"/>
+<text x="280" y="164" text-anchor="middle" class="tx" font-size="17">delivers</text>
+<ellipse cx="95" cy="50" rx="48" ry="19" class="sh"/>
+<text x="95" y="54" text-anchor="middle" class="tx" font-size="17">date</text>
+<ellipse cx="465" cy="270" rx="48" ry="19" class="sh"/>
+<text x="465" y="274" text-anchor="middle" class="tx" font-size="17">address</text>
+</svg></div>
+  <div class="meta"><span>📷 Аккуратно, сверху</span><span>Файл: <code>E06.jpg</code></span></div>
+  
+</section><section class="card">
+  <header><span class="id">E07</span><span class="title">Ошибка: сущности соединены напрямую</span><span class="kind">ER-диаграмма</span></header>
+  <div class="err"><b>Ошибка специально:</b> Customer и Cart соединены линией без ромба</div>
+  <div class="pic"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1d1d1f" stroke-width="1.6"/></marker></defs>
+<line x1="175" y1="160" x2="385" y2="160" class="ln"/>
+<line x1="95" y1="69" x2="95" y2="135" class="ln"/>
+<line x1="465" y1="251" x2="465" y2="185" class="ln"/>
+<rect x="15" y="135" width="160" height="50" class="sh"/>
+<text x="95" y="164" text-anchor="middle" class="tx" font-size="17">Customer</text>
+<rect x="385" y="135" width="160" height="50" class="sh"/>
+<text x="465" y="164" text-anchor="middle" class="tx" font-size="17">Cart</text>
+<ellipse cx="95" cy="50" rx="48" ry="19" class="sh"/>
+<text x="95" y="54" text-anchor="middle" class="tx" font-size="17">name</text>
+<ellipse cx="465" cy="270" rx="48" ry="19" class="sh"/>
+<text x="465" y="274" text-anchor="middle" class="tx" font-size="17">total</text>
+</svg></div>
+  <div class="meta"><span>📷 Под углом (примерно 15°)</span><span>Файл: <code>E07.jpg</code></span></div>
+  
+</section>
+</div>
+</main></body></html>

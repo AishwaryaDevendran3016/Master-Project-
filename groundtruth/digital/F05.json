@@ -1,0 +1,85 @@
+{
+  "image": "F05.png",
+  "diagram_type": "flowchart",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        372,
+        84,
+        564,
+        175
+      ]
+    },
+    {
+      "label": "Login",
+      "shape_type": "rectangle",
+      "bbox": [
+        180,
+        331,
+        961,
+        202
+      ]
+    },
+    {
+      "label": "Customer registered?",
+      "shape_type": "diamond",
+      "bbox": [
+        264,
+        668,
+        684,
+        425
+      ]
+    },
+    {
+      "label": "Show Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        355,
+        1266,
+        716,
+        226
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        391,
+        1580,
+        509,
+        192
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Login"
+    ],
+    [
+      "Login",
+      "Customer registered?"
+    ],
+    [
+      "Customer registered?",
+      "Show Cart"
+    ],
+    [
+      "Show Cart",
+      "End"
+    ]
+  ],
+  "edge_labels": {
+    "Customer registered?->Show Cart": "Yes"
+  },
+  "defect": "У ромба только один выход (Yes), ветки No нет",
+  "expected_issue": [
+    "decision_branches"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}
