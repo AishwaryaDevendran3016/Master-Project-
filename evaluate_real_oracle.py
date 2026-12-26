@@ -6,7 +6,10 @@ Line detection (stage 3) and everything from stage 6 on run as in the real pipel
 what the graph, diagram type and validation modules can do on real handwriting once the shapes
 are known.
 
-Usage:  python evaluate_real_oracle.py [split] [set]
+With --full, stages 3-5 run as in the real pipeline instead (end-to-end result); detected shapes
+are named after the annotated shape they overlap, so edges can still be compared.
+
+Usage:  python evaluate_real_oracle.py [split] [set] [--full]
         split: tuning | test | digital | all (default all)
         set:   real    -> data/real_photos/<ID>.jpg      + groundtruth/real/<ID>.json (paper photos)
                digital -> data/digital_sketches/<ID>.png + groundtruth/digital/<ID>.json
@@ -39,20 +42,41 @@ def oracle_inputs(gt):
     return shapes, texts
 
 
-def run_one(photo, gt, use_text=True):
+def full_inputs(img, binary, gt):
+    """Shapes from stage 3 and labels from stage 4/5, as in the real pipeline. Each detected shape is
+    given the label of the annotated shape it overlaps most (IoU >= 0.3), so edges can be compared."""
+    from evaluate import iou
+    from s3_shapes import find_shapes
+    from s4_ocr import ocr_node_labels
+    from s5_normalise import normalise_all
+    shapes = find_shapes(binary)
+    texts = ocr_node_labels(preprocess(img)["gray"], shapes)
+    normalise_all(texts)
+    names = {}
+    for s in shapes:
+        best = max(gt["shapes"], key=lambda g: iou(s.bbox, g["bbox"]))
+        names[s.shape_id] = best["label"] if iou(s.bbox, best["bbox"]) >= 0.3 else f"(extra {s.shape_id})"
+    return shapes, texts, names
+
+
+def run_one(photo, gt, use_text=True, full=False):
     img, _ = load_image(photo)
     binary = preprocess(img)["binary"]
-    shapes, texts = oracle_inputs(gt)
+    if full:
+        shapes, texts, names = full_inputs(img, binary, gt)
+    else:
+        shapes, texts = oracle_inputs(gt)
+        names = None
     segments = add_arrowheads(binary, find_segments(binary, shapes))
     _, all_edges, _ = build_graph(shapes, segments, binary)
     edges = [e for e in all_edges if e.source and e.target and e.source != e.target]
     dtype, _, evidence = identify_diagram(shapes, texts if use_text else [], edges)
     issues = validate(None, shapes, all_edges, texts, dtype)
-    return shapes, edges, dtype, evidence, issues
+    return shapes, edges, dtype, evidence, issues, names
 
 
-def edge_scores(shapes, edges, gt, directed):
-    label = {s.shape_id: g["label"] for s, g in zip(shapes, gt["shapes"])}
+def edge_scores(shapes, edges, gt, directed, names=None):
+    label = names or {s.shape_id: g["label"] for s, g in zip(shapes, gt["shapes"])}
     norm = (lambda a, b: (a, b)) if directed else (lambda a, b: frozenset((a, b)))
     pred = {norm(label[e.source], label[e.target]) for e in edges}
     true = {norm(a, b) for a, b in gt["edges"]}
@@ -66,6 +90,7 @@ def edge_scores(shapes, edges, gt, directed):
 def main():
     split = sys.argv[1] if len(sys.argv) > 1 else "all"
     dataset = sys.argv[2] if len(sys.argv) > 2 else "real"
+    full = "--full" in sys.argv          # full pipeline: shapes from stage 3, labels from OCR
     folder, ext = {"real": ("real_photos", ".jpg"), "digital": ("digital_sketches", ".png")}[dataset]
     rows = []
     for gpath in sorted(glob.glob(f"groundtruth/{dataset}/*.json")):
@@ -75,10 +100,10 @@ def main():
             continue
         if any(s["bbox"] is None for s in gt["shapes"]):
             continue
-        shapes, edges, dtype, evidence, issues = run_one(photo, gt)
-        dtype_notext = run_one(photo, gt, use_text=False)[2]
+        shapes, edges, dtype, evidence, issues, names = run_one(photo, gt, full=full)
+        dtype_notext = run_one(photo, gt, use_text=False, full=full)[2]
         directed = gt["diagram_type"] == "flowchart"
-        p, r, f1, missing, extra = edge_scores(shapes, edges, gt, directed)
+        p, r, f1, missing, extra = edge_scores(shapes, edges, gt, directed, names)
         codes = sorted({i.code for i in issues if i.code not in IGNORED and i.severity in ("error", "warning")})
         expected = gt["expected_issue"] or []
         rows.append({
@@ -112,7 +137,7 @@ def main():
         if valid:
             print(f"Valid diagrams with a false alarm: {sum(bool(r['false_alarm']) for r in valid)}/{len(valid)}")
         os.makedirs("out", exist_ok=True)
-        out = os.path.join("out", f"{dataset}_oracle_{split}.csv")
+        out = os.path.join("out", f"{dataset}_{'full' if full else 'oracle'}_{split}.csv")
         with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()

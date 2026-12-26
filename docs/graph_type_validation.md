@@ -247,6 +247,31 @@ In the full pipeline (with stage 3), shape detection also misses most shapes on 
 (for example the diamond and both ellipses in `E04.png`), although the strokes are clean and the
 outlines almost closed.
 
+### Full pipeline after the new stages 2–3 (27 Dec 2026)
+
+Aishwarya's commit `8139a0a` (gap-tolerant shape detection, rotation fix) raised shape F1 on the real
+photos to 0.94 (test split) and 0.99 (digital sketches). Stages 6–7 were then adjusted on the
+tuning photos only:
+
+- Arrowhead search grows with the pen width (thick markers draw larger heads); the minimum wing
+  size is max(5 px, 0.65 × pen width).
+- Two halves of a curved connector are joined; half-connectors next to a recovered full connector
+  are dropped; leftover ink that touches no shape, runs into the page border, or curls (ring
+  binding) is not reported as a dangling connector; leftover lines joining two shapes may be short.
+- Diagram type uses structure that does not depend on arrowheads: box-to-box chains (flowchart),
+  attributes and relationships (ER), diamonds with three or more lines (decision).
+
+| Full pipeline (real images) | Paper photos, test (7) | Digital sketches (8) |
+|---|---|---|
+| Diagram type correct | 4/7 | 7/8 |
+| Edge F1 (mean) | 0.81 | 0.95 |
+| Deliberate errors found | 2/3 | 4/4 |
+| Valid diagrams with a false alarm | 3/4 | 1/4 |
+
+Synthetic results are unchanged: test set diagram_ok 1.0, validator 79/80 defects found with
+1/20 false alarms. Remaining errors on paper: arrowheads that look like shape corners (so some
+flowcharts stay "unknown"), and short arrows lost where the detected boxes touch.
+
 Next steps: shape outlines instead of boxes from stage 3 (team decision, affects the shared schema);
 then re-run `evaluate_real_oracle.py` and the full pipeline on all 16 photos.
 

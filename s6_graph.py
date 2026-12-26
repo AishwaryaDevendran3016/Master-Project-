@@ -131,7 +131,7 @@ def _side_extent(binary, px, py, nx_, ny_, limit):
     return min(ext)
 
 
-def _head_width(binary, end, axis, shapes, outline):
+def _head_width(binary, end, axis, shapes, outline, scale=1.0):
     """How far an arrowhead's wings reach out from the shaft near one connector end.
 
     The line detector often stops a few pixels before the arrow tip, so we look a little past the
@@ -140,13 +140,14 @@ def _head_width(binary, end, axis, shapes, outline):
     """
     ux, uy = axis
     nx_, ny_ = -uy, ux
-    r = CFG.arrow_window_px
+    r = int(CFG.arrow_window_px * scale)
+    wing = int(CFG.arrow_max_wing_px * scale)
     best = 0
-    for t in range(-CFG.arrow_lookahead_px, r):
+    for t in range(-int(CFG.arrow_lookahead_px * scale), r):
         px, py = end[0] - t * ux, end[1] - t * uy
         if _inside_node(px, py, shapes, outline):
             continue
-        best = max(best, _side_extent(binary, px, py, nx_, ny_, CFG.arrow_max_wing_px))
+        best = max(best, _side_extent(binary, px, py, nx_, ny_, wing))
     return best
 
 
@@ -173,9 +174,12 @@ def arrow_direction(binary, group, a, b, shapes=None):
     shapes = shapes or []
     shaft = _shaft_width(binary, group)
     outline = max(1, int(shaft))                      # the node outline is about as thick as the pen
-    wa = _head_width(binary, a, _end_axis(group, a), shapes, outline)
-    wb = _head_width(binary, b, _end_axis(group, b), shapes, outline)
-    need = CFG.arrow_min_head_px
+    # Arrowheads grow with the pen: a thick marker on paper draws much larger heads than the thin
+    # lines of a generated diagram, so the search area grows with the stroke width.
+    scale = max(1.0, shaft / CFG.arrow_ref_stroke_px)
+    wa = _head_width(binary, a, _end_axis(group, a), shapes, outline, scale)
+    wb = _head_width(binary, b, _end_axis(group, b), shapes, outline, scale)
+    need = max(CFG.arrow_min_head_px, CFG.arrow_head_shaft_factor * shaft)
     if wa >= need and wa > CFG.arrow_ratio * wb:
         return "a", wa, wb
     if wb >= need and wb > CFG.arrow_ratio * wa:
@@ -188,7 +192,7 @@ def build_graph(shapes, segments, binary=None):
     for s in shapes:
         G.add_node(s.shape_id, shape_type=s.shape_type)
 
-    edges, issues = [], []
+    edges, issues, loose = [], [], []
     for k, group in enumerate(_cluster(segments), 1):
         eid = f"E{k:03d}"
         a, b = _chain_ends(group)
@@ -200,9 +204,13 @@ def build_graph(shapes, segments, binary=None):
             # Both ends at the same shape: in hand drawings this is almost always a piece of the
             # shape's own outline (a corner that overshoots, a wavy edge), not a real self-loop.
             continue
+        if na is None and nb is None:
+            continue                                   # touches no shape at all: page artefact, not a connector
         if na is None or nb is None:
-            # Kept in the edge list so the validator can report it as dangling.
-            edges.append(EdgeRecord(eid, na, nb, False, len(group), mid, 0.2))
+            # One end is free. It may be half of a curved line that the line detector broke in two;
+            # such halves are joined below, the rest is reported as dangling by the validator.
+            node, fixed, free = (na, a, b) if na is not None else (nb, b, a)
+            loose.append({"eid": eid, "node": node, "fixed": fixed, "free": free, "group": group, "mid": mid})
             continue
 
         src, tgt = na, nb
@@ -220,13 +228,56 @@ def build_graph(shapes, segments, binary=None):
         G.add_edge(src, tgt, edge_id=eid)
         edges.append(EdgeRecord(eid, src, tgt, bool(arrows), len(group), mid, confidence))
 
+    # Join pairs of half-connectors whose free ends meet (a curved line broken in two).
+    join = CFG.join_halves_ratio * min(binary.shape) if binary is not None else 60
+    used = set()
+    for i, p in enumerate(loose):
+        best, bd = None, join
+        for j, q in enumerate(loose):
+            if j <= i or j in used or i in used or q["node"] == p["node"]:
+                continue
+            d = math.dist(p["free"], q["free"])
+            if d < bd:
+                best, bd = j, d
+        if best is None:
+            continue
+        q = loose[best]
+        used.update((i, best))
+        group = p["group"] + q["group"]
+        a, b = p["fixed"], q["fixed"]
+        head = arrow_direction(binary, group, a, b, shapes)[0] if binary is not None else None
+        src, tgt = (q["node"], p["node"]) if head == "a" else (p["node"], q["node"])
+        mid = [round((a[0] + b[0]) / 2, 1), round((a[1] + b[1]) / 2, 1)]
+        G.add_edge(src, tgt, edge_id=p["eid"])
+        edges.append(EdgeRecord(p["eid"], src, tgt, head is not None, len(group), mid, 0.6 if head else 0.4))
+    for i, p in enumerate(loose):
+        if i in used:
+            continue
+        if binary is not None:
+            H, W = binary.shape
+            m = max(3, int(CFG.border_margin_ratio * min(H, W)))
+            pts = [s[k] for s in p["group"] for k in ("p1", "p2")]
+            if any(x <= m or y <= m or x >= W - m or y >= H - m for x, y in pts):
+                continue                               # page edge or margin line
+            length = sum(math.dist(s["p1"], s["p2"]) for s in p["group"])
+            if length > CFG.dangling_max_bend * max(1.0, math.dist(p["fixed"], p["free"])):
+                continue                               # curled ink (ring binding, scribble), not an arrow
+        edges.append(EdgeRecord(p["eid"], p["node"], None, False, len(p["group"]), p["mid"], 0.2))
+
     if binary is not None and shapes:
         known = {frozenset((e.source, e.target)) for e in edges if e.source and e.target}
-        extra = find_leftover_connectors(binary, shapes, known, start_index=len(edges) + 1)
+        start = max([int(e.edge_id[1:]) for e in edges] + [0]) + 1
+        extra = find_leftover_connectors(binary, shapes, known, start_index=start)
         for e in extra:
             if e.source and e.target:
                 G.add_edge(e.source, e.target, edge_id=e.edge_id)
         edges += extra
+        # A half-connector next to a recovered full connector from the same shape is part of it.
+        full = [e for e in extra if e.source and e.target]
+        edges = [e for e in edges
+                 if e.source and e.target
+                 or not any(e.source in (f.source, f.target) and math.dist(e.midpoint, f.midpoint) < join
+                            for f in full)]
     return G, edges, issues
 
 
@@ -251,22 +302,25 @@ def find_leftover_connectors(binary, shapes, known_pairs=(), start_index=1):
         x, y, w, h = s.bbox
         mask[max(0, y - m):y + h + m, max(0, x - m):x + w + m] = 0
 
+    dt = cv2.distanceTransform(binary, cv2.DIST_L2, 3)
+    stroke = max(2.0, 2 * float(np.median(dt[dt > 0]))) if (dt > 0).any() else 3.0
     n, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     edges = []
     k = start_index
     for i in range(1, n):
         x, y, w, h, area = stats[i]
-        if max(w, h) < CFG.dangling_min_len_px:
+        if max(w, h) < CFG.connector_min_len_px:
             continue
         ys, xs = np.nonzero(labels[y:y + h, x:x + w] == i)
         pts = np.column_stack([xs + x, ys + y]).astype(np.float32)
         (_, _), (rw, rh), _ = cv2.minAreaRect(pts)
         if min(rw, rh) > 0 and max(rw, rh) / min(rw, rh) < CFG.dangling_min_elongation:
             continue                                   # compact blob: text or noise
-        if x <= 2 or y <= 2 or x + w >= W - 3 or y + h >= H - 3:
+        edge = max(3, int(CFG.border_margin_ratio * min(H, W)))
+        if x <= edge or y <= edge or x + w >= W - edge or y + h >= H - edge:
             continue                                   # runs into the image border: page edge or margin line
         touched = set()
-        r = m + CFG.dangling_touch_px
+        r = m + max(CFG.dangling_touch_px, CFG.dangling_touch_ratio * min(H, W))
         for s in shapes:
             bx, by, bw, bh = s.bbox
             near = (xs + x >= bx - r) & (xs + x <= bx + bw + r) & (ys + y >= by - r) & (ys + y <= by + bh + r)
@@ -284,7 +338,9 @@ def find_leftover_connectors(binary, shapes, known_pairs=(), start_index=1):
             head, _, _ = arrow_direction(binary, [{"p1": a, "p2": b}], a, b, shapes)
             src, tgt = (nb, na) if head == "a" else (na, nb)
             edges.append(EdgeRecord(f"E{k:03d}", src, tgt, head is not None, 1, mid, 0.5 if head else 0.4))
-        elif len(touched) < 2:
+        elif len(touched) == 1:
+            if max(w, h) < CFG.dangling_min_len_px:
+                continue                               # too short for a loose arrow (label, tick)
             # A loose connector must reach well away from the shapes; ink that hugs a shape's box is
             # a piece of its outline (hand-drawn shapes are rarely closed or straight).
             gx, gy = xs + x, ys + y
@@ -295,6 +351,12 @@ def find_leftover_connectors(binary, shapes, known_pairs=(), start_index=1):
                 dy = np.maximum(np.maximum(by - gy, 0), gy - (by + bh))
                 away = np.minimum(away, np.hypot(dx, dy))
             if away.max() < CFG.dangling_min_len_px:
+                continue
+            # A dangling arrow is a roughly straight line; a curled piece of ink (ring binding,
+            # a scribble) is much longer along its stroke than from end to end.
+            a, b = _farthest_pair(pts)
+            reach = math.dist(a, b)
+            if reach == 0 or area / reach > CFG.dangling_max_width_factor * stroke:
                 continue
             src = next(iter(touched)) if touched else None
             edges.append(EdgeRecord(f"E{k:03d}", src, None, False, 1, mid, 0.3))

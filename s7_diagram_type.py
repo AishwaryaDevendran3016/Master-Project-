@@ -76,28 +76,38 @@ def identify_diagram(shapes, texts, edges):
             out_arrows[e.source] += 1
             in_arrows[e.target] += 1
 
-    # ER attribute: an ellipse attached to exactly one rectangle, by a plain line
-    plain = {frozenset((e.source, e.target)) for e in edges if not e.has_arrowhead}
+    # The rules below use only which shapes touch which, not arrowheads: on paper photos arrowheads
+    # are often missed or imagined, while the structure is found reliably.
+    rect_links = sum(1 for e in edges if kind.get(e.source) == "rectangle" and kind.get(e.target) == "rectangle")
+
+    # ER attribute: an ellipse attached to exactly one rectangle that links to at most one other box
     attributes = [sid for sid, t in kind.items()
                   if t == "ellipse" and len(neighbours[sid]) == 1
                   and kind.get(neighbours[sid][0]) == "rectangle"
-                  and frozenset((sid, neighbours[sid][0])) in plain]
+                  and sum(kind.get(n) == "rectangle" for n in neighbours[neighbours[sid][0]]) <= 1]
     if attributes:
-        add("er_diagram", min(len(attributes), 3), f"{len(attributes)} ellipse(s) attached to one box by a plain line (attributes)")
+        add("er_diagram", min(len(attributes), 3), f"{len(attributes)} ellipse(s) attached to one box (attributes)")
 
-    # ER relationship: a diamond between at least two rectangles, joined by plain lines
+    # ER relationship: a diamond whose neighbours are all rectangles, without a branching arrow pattern
     relationships = [sid for sid, t in kind.items()
                      if t == "diamond" and len(neighbours[sid]) >= 2
                      and all(kind.get(n) == "rectangle" for n in neighbours[sid])
-                     and all(frozenset((sid, n)) in plain for n in neighbours[sid])]
+                     and out_arrows[sid] < 2]
     if relationships:
-        add("er_diagram", 2, f"{len(relationships)} diamond(s) joining boxes by plain lines (relationships)")
+        add("er_diagram", 2, f"{len(relationships)} diamond(s) joining boxes (relationships)")
 
-    # Flowchart decision: a diamond with one way in and at least two arrows out
+    # Boxes linked directly to boxes: a process chain; Chen ER links entities only through relationships
+    # One plain box-to-box line also occurs in an ER diagram drawn wrongly (entities linked directly),
+    # so it counts only as part of a longer chain or together with arrowheads.
+    if rect_links >= 2 or (rect_links and n_arrows):
+        add("flowchart", min(2 * rect_links, 4), f"{rect_links} box-to-box connector(s) (process chain)")
+        add("uml_activity", min(2 * rect_links, 4), f"{rect_links} box-to-box connector(s) (action chain)")
+
+    # Flowchart decision: a diamond with one way in and at least two arrows out, or with 3+ lines
     decisions = [sid for sid, t in kind.items()
-                 if t == "diamond" and out_arrows[sid] >= 2 and in_arrows[sid] >= 1]
+                 if t == "diamond" and ((out_arrows[sid] >= 2 and in_arrows[sid] >= 1) or len(neighbours[sid]) >= 3)]
     if decisions:
-        add("flowchart", 2, f"{len(decisions)} diamond(s) with one input and several output arrows (decisions)")
+        add("flowchart", 2, f"{len(decisions)} diamond(s) with three or more branches (decisions)")
         add("uml_activity", 1, f"{len(decisions)} decision diamond(s)")
 
     # Terminators: ellipses at the ends of an arrow chain (start has no input, end has no output)

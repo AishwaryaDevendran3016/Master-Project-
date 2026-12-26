@@ -30,10 +30,18 @@ class Config:
     arrow_window_px: int = 20           # how far behind each connector end to look for an arrowhead
     arrow_lookahead_px: int = 15        # also look this far past the detected line end
     arrow_max_wing_px: int = 14         # wings farther than this from the shaft are ignored
+    arrow_ref_stroke_px: float = 5.0    # stroke width the arrow sizes above are set for; thicker pens scale them up
+    arrow_head_shaft_factor: float = 0.65  # on thick pens the wings must also reach this share of the pen width
     arrow_min_head_px: int = 5          # wings must reach at least this far from the shaft
     arrow_ratio: float = 1.5            # if both ends look wide, one must be this much wider
     dangling_erase_px: int = 14         # erase shapes plus this margin (their outline) before looking for loose lines
     dangling_touch_px: int = 10         # a loose line this close to the erased area touches that shape
+    dangling_touch_ratio: float = 0.03  # ... or this share of the shorter image side, if larger (photos)
+    join_halves_ratio: float = 0.06     # join two half-connectors whose free ends are this close (share of image side)
+    border_margin_ratio: float = 0.01   # ink this close to the image border is page edge or margin
+    dangling_max_width_factor: float = 2.5  # a dangling arrow's ink area / length stays below this many stroke widths
+    dangling_max_bend: float = 1.5      # a dangling arrow's pieces add up to at most this times its end-to-end length
+    connector_min_len_px: int = 25      # a leftover line joining two shapes may be this short (short arrows on paper)
     dangling_min_len_px: int = 60       # shorter leftovers are labels or noise
     dangling_min_elongation: float = 4.0  # a line is at least this many times longer than wide
 
