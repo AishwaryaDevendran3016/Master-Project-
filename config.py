@@ -6,7 +6,13 @@ class Config:
     # Stage 3: shapes and connectors
     min_shape_area: int = 800           # ignore specks and dots (pixels)
     max_shape_area_ratio: float = 0.5   # ignore blobs covering half the page (page border)
-    min_shape_side_px: int = 25         # ignore thin strokes
+    min_shape_side_ratio: float = 0.045 # smallest node side, as a share of the image's short side (letters are smaller)
+    speck_side_ratio: float = 0.012     # ink smaller than this is a speck or a paper dot
+    letter_side_ratio: float = 0.06     # single strokes smaller than this are letters, not outlines
+    min_relative_area: float = 0.15     # nodes much smaller than the other nodes are letters or page symbols
+    gap_ratios: tuple = (0.0, 0.006, 0.012, 0.02, 0.03, 0.045, 0.06)  # outline gaps to close, share of the short side
+    min_solidity: float = 0.80          # nodes are nearly convex; spaces between nodes are not
+    max_shared_outline: float = 0.35    # a gap-closed area bordered by other shapes more than this is a space between them
     max_aspect_ratio: float = 6.0       # long thin shapes are connectors, not nodes
     min_segment_px: int = 15            # ignore short line fragments
     connector_margin_px: int = 6
