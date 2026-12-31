@@ -1,0 +1,81 @@
+{
+  "image": "F02.png",
+  "diagram_type": "flowchart",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        413,
+        27,
+        427,
+        120
+      ]
+    },
+    {
+      "label": "Browse Products",
+      "shape_type": "rectangle",
+      "bbox": [
+        245,
+        234,
+        799,
+        261
+      ]
+    },
+    {
+      "label": "Add to Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        245,
+        642,
+        889,
+        243
+      ]
+    },
+    {
+      "label": "Pay",
+      "shape_type": "rectangle",
+      "bbox": [
+        193,
+        1066,
+        1032,
+        256
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        533,
+        1395,
+        499,
+        288
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Browse Products"
+    ],
+    [
+      "Browse Products",
+      "Add to Cart"
+    ],
+    [
+      "Add to Cart",
+      "Pay"
+    ],
+    [
+      "Pay",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

@@ -4,7 +4,7 @@ import os
 import streamlit as st
 
 from beta_run import check_input
-from pipeline import run
+from pipeline import revalidate, run
 from shape_legend import LEGEND, NOTATION_NAMES
 
 UPLOAD_DIR = "uploads"
@@ -13,7 +13,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 st.set_page_config(page_title="Diagram Reader (beta)", layout="centered")
 st.title("Diagram Reader")
-st.caption("Beta. Upload a photo or scan of a flowchart or ER diagram to see its type and the shapes used.")
+st.caption("Beta. Upload a photo or scan of a flowchart or ER diagram to see its type, its structure and possible errors.")
 
 with st.expander("Photo tips for the best result"):
     st.markdown(
@@ -83,6 +83,9 @@ notation = st.selectbox(
     "Detected automatically. Change it if this is wrong.",
     options, index=default, format_func=lambda k: NOTATION_NAMES[k])
 legend = LEGEND[notation]
+if notation != detected:
+    # The person corrected the type: check the same diagram against the rules of that notation.
+    result = revalidate(result, notation)
 
 # Shapes used
 counts = {}
@@ -96,32 +99,62 @@ st.table([
 ])
 st.write(f"Total shapes: **{sum(counts.values())}**")
 
+# Diagram type evidence
+with st.expander("Why this diagram type?"):
+    st.write(f"Confidence score: {result['diagram_type_confidence']} (heuristic, not a probability)")
+    for line in result["diagram_type_evidence"]:
+        st.write(f"- {line}")
+
+# ---------- 3. Recognised structure ----------
+st.subheader("3. Recognised structure")
+final = result["final_graph"]
+st.caption("Shapes and connections as they were drawn. Shapes and connectors with an error are red. "
+           "Lines without an arrowhead are drawn without direction.")
+st.graphviz_chart(result["dot"])
+
+with st.expander(f"Nodes ({len(final['nodes'])}) and connections ({len(final['edges'])})"):
+    st.markdown("**Nodes**")
+    st.table([{"ID": n["id"], "Shape": n["shape_type"], "Meaning": n["role"],
+               "Label": n["label"], "OCR text": n["raw_label"]} for n in final["nodes"]])
+    st.markdown("**Connections**")
+    st.table([{"ID": e["id"], "From": e["source"] or "-", "To": e["target"] or "-",
+               "Direction": "confirmed" if e["directed"] else "not confirmed",
+               "Label": e["label"]} for e in final["edges"]])
+
 # Optional check image
 overlay = os.path.join(OUT_DIR, base + "_overlay.png")
 if os.path.exists(overlay) and st.checkbox("Show detected shapes on the image"):
-    st.image(overlay, caption="Green boxes mark the detected shapes.")
+    st.image(overlay, caption="Green boxes mark the detected shapes, red dots the connectors.")
 
-# Team output
-json_path = os.path.join(OUT_DIR, base + ".json")
-if os.path.exists(json_path):
-    with open(json_path, "rb") as f:
-        st.download_button("Download full result (JSON, for the team)", f.read(),
-                           file_name=base + ".json", mime="application/json")
-st.caption("The JSON also contains the text read inside the shapes and the connections.")
+# ---------- 4. Check against the notation rules ----------
+st.subheader("4. Check against the notation rules")
+st.caption("The diagram is not changed. These are only hints about possible problems.")
+by_sev = {"error": [], "warning": [], "info": []}
+for w in final["validation_warnings"]:
+    by_sev.setdefault(w["severity"], []).append(w)
 
-st.info("Shape types are detected automatically. Check them against the diagram before using the result.")
+if not by_sev["error"] and not by_sev["warning"]:
+    st.success("No rule violations found.")
+for w in by_sev["error"]:
+    st.error(f"{w['message']}" + (f" ({w['element']})" if w["element"] else ""))
+for w in by_sev["warning"]:
+    st.warning(f"{w['message']}" + (f" ({w['element']})" if w["element"] else ""))
+if by_sev["info"]:
+    with st.expander(f"Notes ({len(by_sev['info'])})"):
+        for w in by_sev["info"]:
+            st.write(f"- {w['message']}" + (f" ({w['element']})" if w["element"] else ""))
 
-# Warnings, grouped by type
-with st.expander(f"Warnings ({len(result['issues'])})"):
-    if not result["issues"]:
-        st.write("No warnings.")
-    else:
-        groups = {}
-        for i in result["issues"]:
-            groups.setdefault(i["code"], []).append(i)
-        for code, items in groups.items():
-            st.markdown(f"**{code}**: {len(items)}")
-            for i in items[:5]:
-                st.write(f"- {i['message']} {i['location'] or ''}")
-            if len(items) > 5:
-                st.write(f"- ...and {len(items) - 5} more (see the JSON download)")
+# ---------- 5. Downloads ----------
+st.subheader("5. Downloads")
+col1, col2, col3 = st.columns(3)
+for col, suffix, name, mime in [
+    (col1, "_graph.json", "Final graph (JSON)", "application/json"),
+    (col2, ".graphml", "Graph (GraphML)", "application/xml"),
+    (col3, ".json", "Full result (JSON)", "application/json"),
+]:
+    p = os.path.join(OUT_DIR, base + suffix)
+    if os.path.exists(p):
+        with open(p, "rb") as f:
+            col.download_button(name, f.read(), file_name=base + suffix, mime=mime)
+
+st.info("Everything is detected automatically. Check the result against the drawing before using it.")

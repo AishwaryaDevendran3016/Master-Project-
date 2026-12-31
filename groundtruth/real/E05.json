@@ -1,0 +1,63 @@
+{
+  "image": "E05.jpg",
+  "diagram_type": "er_diagram",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Customer",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": null
+    },
+    {
+      "label": "places",
+      "shape_type": "diamond",
+      "bbox": null
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "email",
+      "shape_type": "ellipse",
+      "bbox": null
+    },
+    {
+      "label": "date",
+      "shape_type": "ellipse",
+      "bbox": null
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "places"
+    ],
+    [
+      "places",
+      "Order"
+    ],
+    [
+      "name",
+      "Customer"
+    ],
+    [
+      "date",
+      "Order"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Атрибут email не соединён ни с чем",
+  "expected_issue": [
+    "isolated_node"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox is filled in after the photo is taken"
+}

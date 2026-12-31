@@ -1,0 +1,69 @@
+{
+  "image": "F07.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        240,
+        20,
+        850,
+        260
+      ]
+    },
+    {
+      "label": "Order",
+      "shape_type": "rectangle",
+      "bbox": [
+        210,
+        370,
+        660,
+        410
+      ]
+    },
+    {
+      "label": "Payment",
+      "shape_type": "rectangle",
+      "bbox": [
+        190,
+        940,
+        650,
+        450
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        190,
+        1560,
+        660,
+        400
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Order"
+    ],
+    [
+      "Order",
+      "Payment"
+    ],
+    [
+      "Payment",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Из Payment вправо идёт стрелка, которая ни к чему не ведёт",
+  "expected_issue": [
+    "dangling_edge"
+  ],
+  "has_dangling_connector": true,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

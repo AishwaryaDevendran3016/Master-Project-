@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import List, Optional
 
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 
 
 @dataclass
@@ -39,4 +39,5 @@ class EdgeRecord:
 class Issue:
     code: str              # machine-readable, e.g. "no_start"
     message: str           # human-readable
-    location: Optional[str] = None
+    location: Optional[str] = None   # shape_id or edge_id the issue refers to
+    severity: str = "warning"        # error | warning | info
