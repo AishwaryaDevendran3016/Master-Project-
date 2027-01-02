@@ -1,5 +1,8 @@
 """Stage 4: OCR of node labels and free text (edge labels such as "Yes" / "No").
 
+Two engines, chosen with CFG.ocr_engine (or the OCR_ENGINE environment variable):
+"tesseract" (default) and "trocr" (handwriting). All cleaning steps below are shared.
+
 Owner: Nell. Adapted from the initial Tesseract version (20 Nov).
 What changed, and why (measured on dataset/tuning, see README):
   1. Shape-aware mask: only the inside of the ellipse / diamond / rectangle is read,
@@ -153,10 +156,41 @@ def _read_line(clean, box, lang):
     if scale > 1.05:
         block = cv2.resize(block, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
     block = cv2.copyMakeBorder(block, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=255)
+    if CFG.ocr_engine == "trocr":
+        return _trocr(block)
     text, conf = _tesseract(block, 7, lang)          # --psm 7: exactly one line of text
     if not text:
         text, conf = _tesseract(block, 8, lang)      # --psm 8: one single word (second try)
     return text, conf
+
+
+# ---------------------------------------------------------------- TrOCR (handwriting)
+
+_TROCR = {}
+
+
+def _trocr(block):
+    """Read one text line with TrOCR (Transformer trained on handwritten lines, IAM dataset).
+    Returns (text, confidence 0..1). The model is loaded once, on first use.
+    Confidence = geometric mean of the probabilities of the generated tokens."""
+    if not _TROCR:
+        import torch
+        from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+        _TROCR["torch"] = torch
+        _TROCR["processor"] = TrOCRProcessor.from_pretrained(CFG.trocr_model)
+        _TROCR["model"] = VisionEncoderDecoderModel.from_pretrained(CFG.trocr_model).eval()
+    torch, processor, model = _TROCR["torch"], _TROCR["processor"], _TROCR["model"]
+    from PIL import Image
+    image = Image.fromarray(block).convert("RGB")
+    pixel_values = processor(images=image, return_tensors="pt").pixel_values
+    with torch.no_grad():
+        out = model.generate(pixel_values, max_new_tokens=24, num_beams=1,
+                             output_scores=True, return_dict_in_generate=True)
+    text = processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
+    scores = model.compute_transition_scores(out.sequences, out.scores, normalize_logits=True)
+    conf = float(torch.exp(scores[0].mean())) if scores.numel() else 0.0
+    words = [w for w in text.split() if any(ch.isalnum() for ch in w)]   # same noise rule as Tesseract
+    return " ".join(words), conf
 
 
 # ---------------------------------------------------------------- kept for compatibility

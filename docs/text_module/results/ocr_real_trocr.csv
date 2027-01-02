@@ -1,0 +1,102 @@
+set,split,image,shape_type,truth,read,normalised,cer,exact,normalised_ok,confidence,seconds
+real_photos,tuning,E01.jpg,rectangle,Customer,Customer,Customer,0.0,1,1,0.96,9.311
+real_photos,tuning,E01.jpg,rectangle,Order,Border,Order,0.4,0,1,0.69,9.311
+real_photos,tuning,E01.jpg,diamond,places,places,places,0.0,1,1,0.914,9.311
+real_photos,tuning,E01.jpg,ellipse,name,ndime,ndime,0.5,0,0,0.75,9.311
+real_photos,tuning,E01.jpg,ellipse,email,mail,mail,0.2,0,0,0.995,9.311
+real_photos,tuning,E01.jpg,ellipse,date,date,date,0.0,1,1,0.817,9.311
+real_photos,test,E02.jpg,rectangle,Order,0 1 2 s.,0 1 2 s.,1.6,0,0,0.783,3.221
+real_photos,test,E02.jpg,rectangle,Product,s a b Mr.,s a b Mr.,1.286,0,0,0.359,3.221
+real_photos,test,E02.jpg,diamond,contains,1.,1.,1.0,0,0,0.562,3.221
+real_photos,test,E02.jpg,ellipse,id,2,2,1.0,0,0,0.583,3.221
+real_photos,test,E02.jpg,ellipse,price,spi a,spi a,0.8,0,0,0.477,3.221
+real_photos,test,E02.jpg,ellipse,name,5 oi 0',5 oi 0',1.75,0,0,0.523,3.221
+real_photos,tuning,F01.jpg,ellipse,Start,Star,Start,0.2,0,1,0.849,2.384
+real_photos,tuning,F01.jpg,rectangle,Add to Cart,Add to Cairo,Add to Cairo,0.182,0,0,0.663,2.384
+real_photos,tuning,F01.jpg,rectangle,Checkout,Cheekoeef,Cheekoeef,0.5,0,0,0.614,2.384
+real_photos,tuning,F01.jpg,diamond,Payment OK?,Poypunqu,Poypunqu,0.727,0,0,0.423,2.384
+real_photos,tuning,F01.jpg,rectangle,Ship Order,Shi-or 0 1,Shi-or 0 1,0.7,0,0,0.531,2.384
+real_photos,tuning,F01.jpg,ellipse,End,not,not,1.0,0,0,0.589,2.384
+real_photos,tuning,F01.jpg,ellipse,Cancel,,,1.0,0,0,0.0,2.384
+real_photos,test,F02.jpg,ellipse,Start,Start,Start,0.0,1,1,0.737,1.958
+real_photos,test,F02.jpg,rectangle,Browse Products,brouse rodents,brouse rodents,0.333,0,0,0.577,1.958
+real_photos,test,F02.jpg,rectangle,Add to Cart,Add to car,Add to car,0.182,0,0,0.688,1.958
+real_photos,test,F02.jpg,rectangle,Pay,Polly,Polly,1.0,0,0,0.459,1.958
+real_photos,test,F02.jpg,ellipse,End,End,End,0.0,1,1,0.936,1.958
+real_photos,test,F03.jpg,ellipse,Start,Stavr.,Stavr.,0.4,0,0,0.497,1.836
+real_photos,test,F03.jpg,rectangle,Create Ord.,Chicago,Chicago,0.909,0,0,0.52,1.836
+real_photos,test,F03.jpg,diamond,Prod. in stock?,insi,insi,0.8,0,0,0.604,1.836
+real_photos,test,F03.jpg,rectangle,Deliver,peliver,Delivery,0.143,0,1,0.886,1.836
+real_photos,test,F03.jpg,ellipse,End,End,End,0.0,1,1,0.739,1.836
+real_photos,test,F03.jpg,ellipse,Out of stock,0 Depots,0 Depots,0.833,0,0,0.113,1.836
+real_photos,test,F04.jpg,ellipse,Start,Start,Start,0.0,1,1,0.81,1.873
+real_photos,test,F04.jpg,rectangle,Buyer places order,"""inner Plender","""inner Plender",0.611,0,0,0.479,1.873
+real_photos,test,F04.jpg,rectangle,Check payment,Chief payment,Chief Payment,0.231,0,0,0.715,1.873
+real_photos,test,F04.jpg,rectangle,Send delivery,Send delivery,Send Delivery,0.0,1,1,0.743,1.873
+real_photos,test,F04.jpg,ellipse,End,END,End,0.667,0,1,0.536,1.873
+real_photos,tuning,F05.jpg,ellipse,Start,Start,Start,0.0,1,1,0.854,3.107
+real_photos,tuning,F05.jpg,rectangle,Login,I'm a.C.C.,I'm a.C.C.,2.0,0,0,0.339,3.107
+real_photos,tuning,F05.jpg,diamond,Customer registered?,registered,registered,0.5,0,0,0.914,3.107
+real_photos,tuning,F05.jpg,rectangle,Show Cart,show Cart 2 0 1 0 1/ 0.,show Cart 2 0 1 0 1/ 0.,1.667,0,0,0.469,3.107
+real_photos,tuning,F05.jpg,ellipse,End,men,men,1.0,0,0,0.656,3.107
+real_photos,test,F06.jpg,ellipse,Start,START,Start,0.8,0,1,0.473,4.191
+real_photos,test,F06.jpg,rectangle,Add to Cart,0 0000000000 Did Cavit,0 0000000000 Did Cavit,1.545,0,0,0.631,4.191
+real_photos,test,F06.jpg,rectangle,Checkout,Creckout,Creckout,0.125,0,0,0.585,4.191
+real_photos,test,F06.jpg,rectangle,Pay,top 40 1 Mr. Virginia,top 40 1 Mr. Virginia,7.0,0,0,0.49,4.191
+real_photos,test,F07.jpg,ellipse,Start,a b. 2 1 a b. 1953 54 Let it,a b. 2 1 a b. 1953 54 Let it,5.2,0,0,0.176,6.635
+real_photos,test,F07.jpg,rectangle,Order,22 Order,22 Order,0.6,0,0,0.481,6.635
+real_photos,test,F07.jpg,rectangle,Payment,1 Paymen,1 Payment,0.429,0,0,0.666,6.635
+real_photos,test,F07.jpg,ellipse,End,End,End,0.0,1,1,0.714,6.635
+real_photos,test,F08.jpg,ellipse,Start,,,1.0,0,0,0.0,1.767
+real_photos,test,F08.jpg,rectangle,Cart,Part 2,Part 2,0.75,0,0,0.271,1.767
+real_photos,test,F08.jpg,rectangle,Payment,Payment,Payment,0.0,1,1,0.524,1.767
+real_photos,test,F08.jpg,ellipse,End,Said,Said,1.0,0,0,0.428,1.767
+real_photos,test,F08.jpg,rectangle,Delivery,Pelivery,Delivery,0.125,0,1,0.832,1.767
+real_photos,tuning,F09.jpg,ellipse,Start,of all you got up to,of all you got up to,3.6,0,0,0.415,3.22
+real_photos,tuning,F09.jpg,rectangle,Login,Login,Login,0.0,1,1,0.747,3.22
+real_photos,tuning,F09.jpg,diamond,Client registered?,regigation,regigation,0.778,0,0,0.698,3.22
+real_photos,tuning,F09.jpg,rectangle,Checkout,Checkment,Checkment,0.375,0,0,0.719,3.22
+real_photos,tuning,F09.jpg,ellipse,End,Enid,Enid,0.333,0,0,0.777,3.22
+real_photos,tuning,F09.jpg,ellipse,Sign up,SVGN.,SVGN.,0.857,0,0,0.498,3.22
+digital_sketches,digital,E03.png,rectangle,Client,Client,Customer,0.0,1,1,0.847,2.15
+digital_sketches,digital,E03.png,rectangle,Payment,payment 1,Payment,0.429,0,1,0.623,2.15
+digital_sketches,digital,E03.png,diamond,pays,2 1st century pough,2 1st century pough,4.5,0,0,0.422,2.15
+digital_sketches,digital,E03.png,ellipse,amount,,,1.0,0,0,0.0,2.15
+digital_sketches,digital,E03.png,ellipse,method,method,method,0.0,1,1,0.796,2.15
+digital_sketches,digital,E04.png,rectangle,Buyer,m.n. Buyer,m.n. Customer,1.0,0,0,0.647,2.3
+digital_sketches,digital,E04.png,rectangle,Cart,last,last,0.5,0,0,0.506,2.3
+digital_sketches,digital,E04.png,diamond,owns,owns,owns,0.0,1,1,0.591,2.3
+digital_sketches,digital,E04.png,ellipse,id,i,i,0.5,0,0,0.718,2.3
+digital_sketches,digital,E04.png,ellipse,total,to touch,to touch,1.0,0,0,0.643,2.3
+digital_sketches,digital,E05.png,rectangle,Customer,1 1,1 1,1.0,0,0,0.825,2.024
+digital_sketches,digital,E05.png,rectangle,Order,Dr.den,Dr.den,0.6,0,0,0.554,2.024
+digital_sketches,digital,E05.png,diamond,places,nails,nails,0.667,0,0,0.434,2.024
+digital_sketches,digital,E05.png,ellipse,name,normal,normal,1.0,0,0,0.406,2.024
+digital_sketches,digital,E05.png,ellipse,email,6 External links,6 External links,2.6,0,0,0.517,2.024
+digital_sketches,digital,E05.png,ellipse,date,al arte,al arte,1.0,0,0,0.659,2.024
+digital_sketches,digital,E06.png,rectangle,Order,Drickler,Drickler,1.0,0,0,0.441,2.252
+digital_sketches,digital,E06.png,rectangle,Delivery,Delivery,Delivery,0.0,1,1,0.749,2.252
+digital_sketches,digital,E06.png,diamond,delivers,declivers,Delivery,0.125,0,1,0.673,2.252
+digital_sketches,digital,E06.png,ellipse,date,on the,on the,1.0,0,0,0.54,2.252
+digital_sketches,digital,E06.png,ellipse,address,outdress,outdress,0.429,0,0,0.79,2.252
+digital_sketches,digital,E07.png,rectangle,Customer,Customer,Customer,0.0,1,1,0.787,1.67
+digital_sketches,digital,E07.png,rectangle,Cart,Print,Print,1.0,0,0,0.373,1.67
+digital_sketches,digital,E07.png,ellipse,name,name,name,0.0,1,1,0.579,1.67
+digital_sketches,digital,E07.png,ellipse,total,to tal,to tal,0.2,0,0,0.814,1.67
+digital_sketches,digital,F01.png,ellipse,Start,s t,s t,0.8,0,0,0.757,2.385
+digital_sketches,digital,F01.png,rectangle,Add to Cart,Adds Cont,Adds Cont,0.455,0,0,0.518,2.385
+digital_sketches,digital,F01.png,rectangle,Checkout,chukout,chukout,0.375,0,0,0.684,2.385
+digital_sketches,digital,F01.png,diamond,Payment OK?,newyprint,newyprint,0.909,0,0,0.505,2.385
+digital_sketches,digital,F01.png,rectangle,Ship Order,s howliver,s howliver,0.8,0,0,0.502,2.385
+digital_sketches,digital,F01.png,ellipse,End,2 External,2 External,2.667,0,0,0.262,2.385
+digital_sketches,digital,F01.png,ellipse,Cancel,Lancel X,Lancel X,0.5,0,0,0.621,2.385
+digital_sketches,digital,F02.png,ellipse,Start,sf,sf,1.0,0,0,0.484,2.329
+digital_sketches,digital,F02.png,rectangle,Browse Products,Biproducedents,Biproducedents,0.733,0,0,0.39,2.329
+digital_sketches,digital,F02.png,rectangle,Add to Cart,A court to,A court to,0.727,0,0,0.914,2.329
+digital_sketches,digital,F02.png,rectangle,Pay,Parry,Parry,0.667,0,0,0.513,2.329
+digital_sketches,digital,F02.png,ellipse,End,52nd,52nd,0.667,0,0,0.903,2.329
+digital_sketches,digital,F05.png,ellipse,Start,Start,Start,0.0,1,1,0.719,1.945
+digital_sketches,digital,F05.png,rectangle,Login,0.4,0.4,1.0,0,0,0.483,1.945
+digital_sketches,digital,F05.png,diamond,Customer registered?,Investigators ever,Investigators ever,0.8,0,0,0.316,1.945
+digital_sketches,digital,F05.png,rectangle,Show Cart,show lay,show lay,0.444,0,0,0.78,1.945
+digital_sketches,digital,F05.png,ellipse,End,ennel,ennel,1.333,0,0,0.577,1.945
