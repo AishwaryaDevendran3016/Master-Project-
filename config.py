@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass
 
 
@@ -19,7 +20,11 @@ class Config:
         # erase this much around nodes before line detection
 
     # Stage 4: OCR
-    ocr_lang: str = "eng+deu"
+    ocr_lang: str = "eng+deu+fra+spa"   # Tesseract languages
+    # "tesseract" (printed text, fast) or "trocr" (handwriting model, slower, ~1.3 GB download once).
+    # Can also be set without editing this file: environment variable OCR_ENGINE=trocr
+    ocr_engine: str = os.environ.get("OCR_ENGINE", "tesseract")
+    trocr_model: str = "microsoft/trocr-base-handwritten"
 
     # Stage 5: normalisation
     fuzzy_cutoff: float = 0.85          # how similar a label must be to a vocabulary word

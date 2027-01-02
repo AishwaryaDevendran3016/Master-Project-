@@ -1,0 +1,96 @@
+{
+  "image_id": "shop_01",
+  "shapes": [
+    {
+      "shape_id": "s1",
+      "shape_type": "class_box",
+      "bbox": [
+        60,
+        120,
+        300,
+        260
+      ],
+      "center": [
+        180.0,
+        190.0
+      ],
+      "confidence": 0.95
+    },
+    {
+      "shape_id": "s2",
+      "shape_type": "class_box",
+      "bbox": [
+        430,
+        120,
+        670,
+        260
+      ],
+      "center": [
+        550.0,
+        190.0
+      ],
+      "confidence": 0.95
+    },
+    {
+      "shape_id": "s3",
+      "shape_type": "class_box",
+      "bbox": [
+        800,
+        120,
+        1040,
+        260
+      ],
+      "center": [
+        920.0,
+        190.0
+      ],
+      "confidence": 0.95
+    },
+    {
+      "shape_id": "a1",
+      "shape_type": "arrow",
+      "bbox": [
+        300,
+        180,
+        430,
+        200
+      ],
+      "center": [
+        365.0,
+        190
+      ],
+      "confidence": 0.85,
+      "start_point": [
+        300,
+        190
+      ],
+      "end_point": [
+        430,
+        190
+      ]
+    },
+    {
+      "shape_id": "a2",
+      "shape_type": "arrow",
+      "bbox": [
+        670,
+        180,
+        800,
+        200
+      ],
+      "center": [
+        735.0,
+        190
+      ],
+      "confidence": 0.85,
+      "start_point": [
+        670,
+        190
+      ],
+      "end_point": [
+        800,
+        190
+      ]
+    }
+  ]
+}

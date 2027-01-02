@@ -1,0 +1,102 @@
+set,split,image,shape_type,truth,read,normalised,cer,exact,normalised_ok,confidence,seconds
+real_photos,tuning,E01.jpg,rectangle,Customer,rom,rom,0.75,0,0,0.44,2.279
+real_photos,tuning,E01.jpg,rectangle,Order,rar,rar,0.6,0,0,0.23,2.279
+real_photos,tuning,E01.jpg,diamond,places,platos,platos,0.333,0,0,0.36,2.279
+real_photos,tuning,E01.jpg,ellipse,name,NIWL,NIWL,1.0,0,0,0.0,2.279
+real_photos,tuning,E01.jpg,ellipse,email,mail,mail,0.2,0,0,0.77,2.279
+real_photos,tuning,E01.jpg,ellipse,date,dele.,dele.,0.75,0,0,0.61,2.279
+real_photos,test,E02.jpg,rectangle,Order,e. Se,e. Se,1.0,0,0,0.745,4.259
+real_photos,test,E02.jpg,rectangle,Product,EN In,EN In,1.0,0,0,0.58,4.259
+real_photos,test,E02.jpg,diamond,contains,a,a,0.875,0,0,0.51,4.259
+real_photos,test,E02.jpg,ellipse,id,,,1.0,0,0,0.0,4.259
+real_photos,test,E02.jpg,ellipse,price,S,S,1.0,0,0,0.8,4.259
+real_photos,test,E02.jpg,ellipse,name,QV,QV,1.0,0,0,0.61,4.259
+real_photos,tuning,F01.jpg,ellipse,Start,STAR,Start,0.8,0,1,0.57,2.29
+real_photos,tuning,F01.jpg,rectangle,Add to Cart,fille Cb,fille Cb,0.818,0,0,0.385,2.29
+real_photos,tuning,F01.jpg,rectangle,Checkout,Clout,Clout,0.5,0,0,0.27,2.29
+real_photos,tuning,F01.jpg,diamond,Payment OK?,Atha,Atha,0.909,0,0,0.46,2.29
+real_photos,tuning,F01.jpg,rectangle,Ship Order,Gear,Gear,0.9,0,0,0.33,2.29
+real_photos,tuning,F01.jpg,ellipse,End,poh,poh,1.0,0,0,0.49,2.29
+real_photos,tuning,F01.jpg,ellipse,Cancel,Y,Y,1.0,0,0,0.57,2.29
+real_photos,test,F02.jpg,ellipse,Start,dert,dert,0.6,0,0,0.7,1.794
+real_photos,test,F02.jpg,rectangle,Browse Products,froust Pech,froust Pech,0.6,0,0,0.445,1.794
+real_photos,test,F02.jpg,rectangle,Add to Cart,aber,aber,0.909,0,0,0.03,1.794
+real_photos,test,F02.jpg,rectangle,Pay,poy,poy,0.667,0,0,0.38,1.794
+real_photos,test,F02.jpg,ellipse,End,Eva,Eva,0.667,0,0,0.51,1.794
+real_photos,test,F03.jpg,ellipse,Start,star,Start,0.4,0,1,0.49,1.869
+real_photos,test,F03.jpg,rectangle,Create Ord.,ae,ae,0.818,0,0,0.34,1.869
+real_photos,test,F03.jpg,diamond,Prod. in stock?,e,e,1.0,0,0,0.79,1.869
+real_photos,test,F03.jpg,rectangle,Deliver,poly,poly,0.857,0,0,0.46,1.869
+real_photos,test,F03.jpg,ellipse,End,End,End,0.0,1,1,0.82,1.869
+real_photos,test,F03.jpg,ellipse,Out of stock,pi,pi,1.0,0,0,0.32,1.869
+real_photos,test,F04.jpg,ellipse,Start,Cc staré,Cc staré,1.0,0,0,0.46,2.231
+real_photos,test,F04.jpg,rectangle,Buyer places order,LOT,LOT,1.0,0,0,0.38,2.231
+real_photos,test,F04.jpg,rectangle,Check payment,GA payout,GA payout,0.615,0,0,0.235,2.231
+real_photos,test,F04.jpg,rectangle,Send delivery,Seval deery,Seval deery,0.462,0,0,0.335,2.231
+real_photos,test,F04.jpg,ellipse,End,END,End,0.667,0,1,0.76,2.231
+real_photos,tuning,F05.jpg,ellipse,Start,fort,fort,0.6,0,0,0.0,3.139
+real_photos,tuning,F05.jpg,rectangle,Login,A GC,A GC,1.0,0,0,0.425,3.139
+real_photos,tuning,F05.jpg,diamond,Customer registered?,Le,Le,0.95,0,0,0.22,3.139
+real_photos,tuning,F05.jpg,rectangle,Show Cart,Shee! GE,Shee! GE,0.778,0,0,0.55,3.139
+real_photos,tuning,F05.jpg,ellipse,End,Cen...,Cen...,1.667,0,0,0.62,3.139
+real_photos,test,F06.jpg,ellipse,Start,START,Start,0.8,0,1,0.52,3.533
+real_photos,test,F06.jpg,rectangle,Add to Cart,I A Cyt,I A Cyt,0.636,0,0,0.42,3.533
+real_photos,test,F06.jpg,rectangle,Checkout,ect,ect,0.625,0,0,0.13,3.533
+real_photos,test,F06.jpg,rectangle,Pay,or EE,or EE,1.667,0,0,0.26,3.533
+real_photos,test,F07.jpg,ellipse,Start,e e j y 7,e e j y 7,1.8,0,0,0.429,5.653
+real_photos,test,F07.jpg,rectangle,Order,Ole ee,Ole ee,0.8,0,0,0.4,5.653
+real_photos,test,F07.jpg,rectangle,Payment,aga,aga,0.857,0,0,0.61,5.653
+real_photos,test,F07.jpg,ellipse,End,Td,Td,0.667,0,0,0.2,5.653
+real_photos,test,F08.jpg,ellipse,Start,Co,Co,1.0,0,0,0.3,1.722
+real_photos,test,F08.jpg,rectangle,Cart,Cae,Cae,0.5,0,0,0.45,1.722
+real_photos,test,F08.jpg,rectangle,Payment,Paynes,Paynes,0.429,0,0,0.0,1.722
+real_photos,test,F08.jpg,ellipse,End,God,God,0.667,0,0,0.4,1.722
+real_photos,test,F08.jpg,rectangle,Delivery,Delivery,Delivery,0.0,1,1,0.49,1.722
+real_photos,tuning,F09.jpg,ellipse,Start,wo ah. TS,wo ah. TS,1.6,0,0,0.448,2.642
+real_photos,tuning,F09.jpg,rectangle,Login,a legin,a legin,0.8,0,0,0.225,2.642
+real_photos,tuning,F09.jpg,diamond,Client registered?,“agin,“agin,0.889,0,0,0.46,2.642
+real_photos,tuning,F09.jpg,rectangle,Checkout,Blsohont,Blsohont,0.75,0,0,0.0,2.642
+real_photos,tuning,F09.jpg,ellipse,End,ud.,ud.,1.0,0,0,0.35,2.642
+real_photos,tuning,F09.jpg,ellipse,Sign up,Soh BS,Soh BS,0.714,0,0,0.0,2.642
+digital_sketches,digital,E03.png,rectangle,Client,Amt,Amt,0.833,0,0,0.79,1.223
+digital_sketches,digital,E03.png,rectangle,Payment,py,py,0.857,0,0,0.48,1.223
+digital_sketches,digital,E03.png,diamond,pays,oo py,oo py,1.25,0,0,0.175,1.223
+digital_sketches,digital,E03.png,ellipse,amount,Oe,Oe,1.0,0,0,0.23,1.223
+digital_sketches,digital,E03.png,ellipse,method,rides,rides,1.0,0,0,0.45,1.223
+digital_sketches,digital,E04.png,rectangle,Buyer,EN u [Sian,EN u [Sian,1.8,0,0,0.47,1.211
+digital_sketches,digital,E04.png,rectangle,Cart,iv,iv,1.0,0,0,0.35,1.211
+digital_sketches,digital,E04.png,diamond,owns,wii,wii,0.75,0,0,0.19,1.211
+digital_sketches,digital,E04.png,ellipse,id,1,1,1.0,0,0,0.15,1.211
+digital_sketches,digital,E04.png,ellipse,total,bet,bet,0.8,0,0,0.62,1.211
+digital_sketches,digital,E05.png,rectangle,Customer,,,1.0,0,0,0.0,1.206
+digital_sketches,digital,E05.png,rectangle,Order,Dy A,Dy A,1.0,0,0,0.81,1.206
+digital_sketches,digital,E05.png,diamond,places,LO (LA,LO (LA,1.0,0,0,0.41,1.206
+digital_sketches,digital,E05.png,ellipse,name,yın“,yın“,1.0,0,0,0.26,1.206
+digital_sketches,digital,E05.png,ellipse,email,TEmeutl,TEmeutl,1.0,0,0,0.28,1.206
+digital_sketches,digital,E05.png,ellipse,date,deb,deb,0.75,0,0,0.56,1.206
+digital_sketches,digital,E06.png,rectangle,Order,Dr ¿A,Dr ¿A,0.8,0,0,0.53,1.034
+digital_sketches,digital,E06.png,rectangle,Delivery,an,an,1.0,0,0,0.29,1.034
+digital_sketches,digital,E06.png,diamond,delivers,"Seine,","Seine,",0.625,0,0,0.36,1.034
+digital_sketches,digital,E06.png,ellipse,date,ats,ats,0.5,0,0,0.71,1.034
+digital_sketches,digital,E06.png,ellipse,address,“oboe,“oboe,0.857,0,0,0.32,1.034
+digital_sketches,digital,E07.png,rectangle,Customer,Namen,Namen,0.75,0,0,0.25,1.059
+digital_sketches,digital,E07.png,rectangle,Cart,Bar,Bar,0.5,0,0,0.37,1.059
+digital_sketches,digital,E07.png,ellipse,name,na mi,na mi,0.5,0,0,0.64,1.059
+digital_sketches,digital,E07.png,ellipse,total,Lo bol,Lo bol,0.8,0,0,0.765,1.059
+digital_sketches,digital,F01.png,ellipse,Start,ST,ST,0.8,0,0,0.45,1.013
+digital_sketches,digital,F01.png,rectangle,Add to Cart,MU Gurt,MU Gurt,0.727,0,0,0.205,1.013
+digital_sketches,digital,F01.png,rectangle,Checkout,Mar hu,Mar hu,0.875,0,0,0.265,1.013
+digital_sketches,digital,F01.png,diamond,Payment OK?,gh,gh,1.0,0,0,0.44,1.013
+digital_sketches,digital,F01.png,rectangle,Ship Order,aun,aun,1.0,0,0,0.29,1.013
+digital_sketches,digital,F01.png,ellipse,End,End,End,0.0,1,1,0.52,1.013
+digital_sketches,digital,F01.png,ellipse,Cancel,a,a,0.833,0,0,0.17,1.013
+digital_sketches,digital,F02.png,ellipse,Start,,,1.0,0,0,0.0,1.116
+digital_sketches,digital,F02.png,rectangle,Browse Products,TE,TE,1.0,0,0,0.22,1.116
+digital_sketches,digital,F02.png,rectangle,Add to Cart,Al Hi,Al Hi,0.818,0,0,0.515,1.116
+digital_sketches,digital,F02.png,rectangle,Pay,Er,Er,1.0,0,0,0.34,1.116
+digital_sketches,digital,F02.png,ellipse,End,Zire,Zire,1.333,0,0,0.51,1.116
+digital_sketches,digital,F05.png,ellipse,Start,Start,Start,0.0,1,1,0.75,1.334
+digital_sketches,digital,F05.png,rectangle,Login,4,4,1.0,0,0,0.85,1.334
+digital_sketches,digital,F05.png,diamond,Customer registered?,pa,pa,1.0,0,0,0.4,1.334
+digital_sketches,digital,F05.png,rectangle,Show Cart,haw Ze,haw Ze,0.667,0,0,0.275,1.334
+digital_sketches,digital,F05.png,ellipse,End,Cet,Cet,1.0,0,0,0.35,1.334

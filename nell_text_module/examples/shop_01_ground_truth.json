@@ -1,0 +1,30 @@
+{
+  "image_id": "shop_01",
+  "texts": [
+    {
+      "shape_id": "s1",
+      "text": "Cust. name",
+      "normalised": "Customer name"
+    },
+    {
+      "shape_id": "s2",
+      "text": "Bestellung date",
+      "normalised": "Order date"
+    },
+    {
+      "shape_id": "s3",
+      "text": "Prod. price",
+      "normalised": "Product price"
+    },
+    {
+      "shape_id": "a1",
+      "text": "places",
+      "normalised": "places"
+    },
+    {
+      "shape_id": "a2",
+      "text": "contains",
+      "normalised": "contains"
+    }
+  ]
+}
