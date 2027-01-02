@@ -1,0 +1,79 @@
+{
+  "image": "F08.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        30,
+        170,
+        730,
+        150
+      ]
+    },
+    {
+      "label": "Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        20,
+        370,
+        700,
+        280
+      ]
+    },
+    {
+      "label": "Payment",
+      "shape_type": "rectangle",
+      "bbox": [
+        100,
+        730,
+        600,
+        280
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        70,
+        1140,
+        630,
+        330
+      ]
+    },
+    {
+      "label": "Delivery",
+      "shape_type": "rectangle",
+      "bbox": [
+        970,
+        500,
+        430,
+        240
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Cart"
+    ],
+    [
+      "Cart",
+      "Payment"
+    ],
+    [
+      "Payment",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Блок Delivery стоит отдельно, без стрелок",
+  "expected_issue": [
+    "isolated_node"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Под углом (примерно 15°)",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

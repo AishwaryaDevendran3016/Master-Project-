@@ -1,0 +1,69 @@
+{
+  "image": "E07.png",
+  "diagram_type": "er_diagram",
+  "split": "digital",
+  "shapes": [
+    {
+      "label": "Customer",
+      "shape_type": "rectangle",
+      "bbox": [
+        127,
+        659,
+        810,
+        454
+      ]
+    },
+    {
+      "label": "Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        1845,
+        509,
+        1078,
+        477
+      ]
+    },
+    {
+      "label": "name",
+      "shape_type": "ellipse",
+      "bbox": [
+        179,
+        74,
+        560,
+        293
+      ]
+    },
+    {
+      "label": "total",
+      "shape_type": "ellipse",
+      "bbox": [
+        1897,
+        1057,
+        797,
+        286
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Customer",
+      "Cart"
+    ],
+    [
+      "name",
+      "Customer"
+    ],
+    [
+      "total",
+      "Cart"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "Customer и Cart соединены линией без ромба",
+  "expected_issue": [
+    "direct_entity_link"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "drawn by hand with mouse/touch in a paint program",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

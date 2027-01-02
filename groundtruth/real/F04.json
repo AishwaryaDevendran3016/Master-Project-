@@ -1,0 +1,81 @@
+{
+  "image": "F04.jpg",
+  "diagram_type": "flowchart",
+  "split": "test",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        320,
+        10,
+        840,
+        200
+      ]
+    },
+    {
+      "label": "Buyer places order",
+      "shape_type": "rectangle",
+      "bbox": [
+        270,
+        270,
+        930,
+        330
+      ]
+    },
+    {
+      "label": "Check payment",
+      "shape_type": "rectangle",
+      "bbox": [
+        270,
+        680,
+        950,
+        270
+      ]
+    },
+    {
+      "label": "Send delivery",
+      "shape_type": "rectangle",
+      "bbox": [
+        260,
+        1090,
+        1040,
+        360
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        490,
+        1550,
+        710,
+        330
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Buyer places order"
+    ],
+    [
+      "Buyer places order",
+      "Check payment"
+    ],
+    [
+      "Check payment",
+      "Send delivery"
+    ],
+    [
+      "Send delivery",
+      "End"
+    ]
+  ],
+  "edge_labels": {},
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Рисуй быстро и небрежно, как на лекции",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

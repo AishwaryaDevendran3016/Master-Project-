@@ -1,0 +1,85 @@
+{
+  "image": "F05.jpg",
+  "diagram_type": "flowchart",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        190,
+        20,
+        660,
+        190
+      ]
+    },
+    {
+      "label": "Login",
+      "shape_type": "rectangle",
+      "bbox": [
+        160,
+        200,
+        850,
+        290
+      ]
+    },
+    {
+      "label": "Customer registered?",
+      "shape_type": "diamond",
+      "bbox": [
+        260,
+        500,
+        640,
+        430
+      ]
+    },
+    {
+      "label": "Show Cart",
+      "shape_type": "rectangle",
+      "bbox": [
+        230,
+        940,
+        880,
+        430
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        240,
+        1540,
+        910,
+        330
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Login"
+    ],
+    [
+      "Login",
+      "Customer registered?"
+    ],
+    [
+      "Customer registered?",
+      "Show Cart"
+    ],
+    [
+      "Show Cart",
+      "End"
+    ]
+  ],
+  "edge_labels": {
+    "Customer registered?->Show Cart": "Yes"
+  },
+  "defect": "У ромба только один выход (Yes), ветки No нет",
+  "expected_issue": [
+    "decision_branches"
+  ],
+  "has_dangling_connector": false,
+  "photo_condition": "Аккуратно, сверху",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}

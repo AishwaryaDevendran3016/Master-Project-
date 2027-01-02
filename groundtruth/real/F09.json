@@ -1,0 +1,98 @@
+{
+  "image": "F09.jpg",
+  "diagram_type": "flowchart",
+  "split": "tuning",
+  "shapes": [
+    {
+      "label": "Start",
+      "shape_type": "ellipse",
+      "bbox": [
+        110,
+        10,
+        580,
+        160
+      ]
+    },
+    {
+      "label": "Login",
+      "shape_type": "rectangle",
+      "bbox": [
+        100,
+        240,
+        710,
+        250
+      ]
+    },
+    {
+      "label": "Client registered?",
+      "shape_type": "diamond",
+      "bbox": [
+        70,
+        590,
+        630,
+        440
+      ]
+    },
+    {
+      "label": "Checkout",
+      "shape_type": "rectangle",
+      "bbox": [
+        60,
+        1060,
+        820,
+        350
+      ]
+    },
+    {
+      "label": "End",
+      "shape_type": "ellipse",
+      "bbox": [
+        100,
+        1470,
+        640,
+        240
+      ]
+    },
+    {
+      "label": "Sign up",
+      "shape_type": "ellipse",
+      "bbox": [
+        950,
+        650,
+        350,
+        290
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Start",
+      "Login"
+    ],
+    [
+      "Login",
+      "Client registered?"
+    ],
+    [
+      "Client registered?",
+      "Checkout"
+    ],
+    [
+      "Checkout",
+      "End"
+    ],
+    [
+      "Client registered?",
+      "Sign up"
+    ]
+  ],
+  "edge_labels": {
+    "Client registered?->Checkout": "Yes",
+    "Client registered?->Sign up": "No"
+  },
+  "defect": "none",
+  "expected_issue": null,
+  "has_dangling_connector": false,
+  "photo_condition": "Под углом (примерно 15°)",
+  "note": "bbox = [x, y, w, h] in the rescaled working image (short side 1400 px, as s1_input.load_image), annotated by hand"
+}
